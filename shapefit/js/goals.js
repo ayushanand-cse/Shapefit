@@ -1,0 +1,265 @@
+/**
+ * ShapeFit - Page 2: Physique Goals & AI Exercise Generator Logic
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Retrieve saved profile from Page 1 (Login)
+  const savedProfileJSON = localStorage.getItem('shapefit_user');
+  let userProfile = {
+    name: 'IT Professional',
+    dietPreference: 'egg_veg',
+    availableTimeMins: 30,
+    deskSittingHours: 8
+  };
+
+  if (savedProfileJSON) {
+    try {
+      userProfile = JSON.parse(savedProfileJSON);
+    } catch (e) {
+      console.error('Error reading saved user profile', e);
+    }
+  }
+
+  // Display user greeting & diet badge summary
+  const welcomeText = document.getElementById('userWelcomeText');
+  const dietBadge = document.getElementById('userDietBadge');
+  const deskHoursText = document.getElementById('userDeskHoursText');
+
+  if (welcomeText) welcomeText.textContent = `Welcome, ${userProfile.name}!`;
+  if (dietBadge) dietBadge.textContent = getDietName(userProfile.dietPreference);
+  if (deskHoursText) deskHoursText.textContent = `${userProfile.deskSittingHours} hrs/day desk sitting • ${userProfile.availableTimeMins} mins workout limit`;
+
+  // Physique Goal Selection Cards
+  const goalCards = document.querySelectorAll('.goal-card');
+  let selectedGoal = 'lean_athletic'; // Default
+
+  goalCards.forEach(card => {
+    card.addEventListener('click', () => {
+      goalCards.forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      const radio = card.querySelector('input[type="radio"]');
+      if (radio) {
+        radio.checked = true;
+        selectedGoal = radio.value;
+      }
+      // Auto-trigger AI recommendation update
+      generateAIWorkoutPlan();
+    });
+  });
+
+  // Level & Focus Zone Inputs
+  const fitnessLevelSelect = document.getElementById('fitnessLevel');
+  const focusCheckboxes = document.querySelectorAll('.focus-checkbox');
+
+  if (fitnessLevelSelect) {
+    fitnessLevelSelect.addEventListener('change', generateAIWorkoutPlan);
+  }
+
+  focusCheckboxes.forEach(cb => {
+    cb.addEventListener('change', generateAIWorkoutPlan);
+  });
+
+  // AI Generator Button
+  const btnGenerateAI = document.getElementById('btnGenerateAI');
+  if (btnGenerateAI) {
+    btnGenerateAI.addEventListener('click', (e) => {
+      e.preventDefault();
+      generateAIWorkoutPlan();
+    });
+  }
+
+  // Next Page Button (Go to Schedule Page 3)
+  const btnSaveGoalNext = document.getElementById('btnSaveGoalNext');
+  if (btnSaveGoalNext) {
+    btnSaveGoalNext.addEventListener('click', () => {
+      saveGoalAndProceed();
+    });
+  }
+
+  // Initial Auto-Generation of AI Workout Plan
+  generateAIWorkoutPlan();
+
+  /**
+   * Generates AI Exercise Recommendations
+   */
+  function generateAIWorkoutPlan() {
+    const exerciseContainer = document.getElementById('aiExerciseContainer');
+    const aiInsightBanner = document.getElementById('aiInsightBanner');
+
+    if (exerciseContainer) {
+      exerciseContainer.innerHTML = `
+        <div class="ai-loading">
+          <i class="fas fa-robot fa-spin"></i>
+          <p>AI Engine is analyzing your ${userProfile.deskSittingHours}-hour desk routine & ${selectedGoal.replace('_', ' ')} goal...</p>
+        </div>
+      `;
+    }
+
+    // Collect checked focus zones
+    const checkedZones = [];
+    focusCheckboxes.forEach(cb => {
+      if (cb.checked) checkedZones.push(cb.value);
+    });
+
+    const level = fitnessLevelSelect ? fitnessLevelSelect.value : 'intermediate';
+
+    const payload = {
+      goal: selectedGoal,
+      level: level,
+      availableTimeMins: userProfile.availableTimeMins,
+      deskSittingHours: userProfile.deskSittingHours,
+      focusAreas: checkedZones
+    };
+
+    // Call Python backend server if available, fallback to client JS logic
+    fetch('http://localhost:5000/api/recommend_exercises', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(res => res.json())
+    .then(data => {
+      renderExercises(data.exercises, data.ai_summary);
+    })
+    .catch(err => {
+      console.warn('Backend server offline, generating AI plan locally:', err);
+      const fallbackData = getLocalAIExercises(selectedGoal, userProfile.availableTimeMins, userProfile.deskSittingHours);
+      renderExercises(fallbackData.exercises, fallbackData.ai_summary);
+    });
+  }
+
+  /**
+   * Renders exercise list in the DOM
+   */
+  function renderExercises(exercises, summary) {
+    const exerciseContainer = document.getElementById('aiExerciseContainer');
+    const aiInsightBanner = document.getElementById('aiInsightBanner');
+
+    if (aiInsightBanner && summary) {
+      aiInsightBanner.innerHTML = `
+        <div class="ai-insight-box">
+          <div class="ai-icon-large"><i class="fas fa-brain"></i></div>
+          <div>
+            <h3>AI Routine Strategy: <span>${summary.goal_title}</span></h3>
+            <p>${summary.ai_insight}</p>
+            <div class="ai-metrics-row">
+              <span class="ai-chip"><i class="fas fa-clock"></i> ${summary.daily_duration} Target</span>
+              <span class="ai-chip"><i class="fas fa-calendar-check"></i> ${summary.recommended_frequency}</span>
+              <span class="ai-chip"><i class="fas fa-shield-alt"></i> Desk Posture Optimized</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (!exerciseContainer) return;
+
+    if (!exercises || exercises.length === 0) {
+      exerciseContainer.innerHTML = '<p class="text-muted">No exercises matched. Please select a goal above.</p>';
+      return;
+    }
+
+    let html = '';
+    exercises.forEach((ex, index) => {
+      html += `
+        <div class="exercise-card" data-index="${index}">
+          <div class="ex-header">
+            <div class="ex-icon"><i class="fas ${ex.icon || 'fa-dumbbell'}"></i></div>
+            <div>
+              <div class="ex-title">${ex.name}</div>
+              <div class="ex-category"><i class="fas fa-tag"></i> ${ex.category}</div>
+            </div>
+            <div class="ex-sets-badge">${ex.sets} Sets × ${ex.reps}</div>
+          </div>
+          
+          <div class="ex-reason">
+            <i class="fas fa-lightbulb"></i> <strong>AI Insight:</strong> ${ex.reason}
+          </div>
+
+          <div class="ex-footer">
+            <span class="ex-equipment"><i class="fas fa-cube"></i> No Equipment / Desk-Friendly</span>
+            <button type="button" class="btn-swap-ex" onclick="swapExercise(${index})">
+              <i class="fas fa-random"></i> Swap Exercise
+            </button>
+          </div>
+        </div>
+      `;
+    });
+
+    exerciseContainer.innerHTML = html;
+
+    // Store recommended plan in window scope for saving
+    window.currentAIPlan = exercises;
+  }
+
+  // Global handler to swap an exercise
+  window.swapExercise = function(index) {
+    if (!window.currentAIPlan || !window.currentAIPlan[index]) return;
+
+    const alternatives = [
+      {'name': 'Desk Incline Push-ups', 'category': 'Upper Body', 'sets': 3, 'reps': '15 reps', 'icon': 'fa-dumbbell', 'reason': 'Reduces wrist strain while activating chest.'},
+      {'name': 'Seated Leg Extensions & Twists', 'category': 'Desk Mobility', 'sets': 3, 'reps': '12 reps', 'icon': 'fa-chair', 'reason': 'Active leg circulation during code compilation.'},
+      {'name': 'Superman Back Extensions', 'category': 'Postural Spine', 'sets': 3, 'reps': '12 reps', 'icon': 'fa-user-ninja', 'reason': 'Strengthens lower back against chair slouching.'},
+      {'name': 'Bodyweight Air Squats', 'category': 'Lower Body', 'sets': 3, 'reps': '20 reps', 'icon': 'fa-walking', 'reason': 'Increases pelvic circulation after long hours seated.'}
+    ];
+
+    const randomAlt = alternatives[Math.floor(Math.random() * alternatives.length)];
+    window.currentAIPlan[index] = randomAlt;
+
+    const card = document.querySelector(`.exercise-card[data-index="${index}"]`);
+    if (card) {
+      card.style.animation = 'pulse 0.3s ease';
+      card.querySelector('.ex-title').textContent = randomAlt.name;
+      card.querySelector('.ex-category').innerHTML = `<i class="fas fa-tag"></i> ${randomAlt.category}`;
+      card.querySelector('.ex-sets-badge').textContent = `${randomAlt.sets} Sets × ${randomAlt.reps}`;
+      card.querySelector('.ex-reason').innerHTML = `<i class="fas fa-lightbulb"></i> <strong>AI Insight:</strong> ${randomAlt.reason}`;
+    }
+  };
+
+  function saveGoalAndProceed() {
+    const selectedGoalCard = document.querySelector('.goal-card.selected');
+    const goalValue = selectedGoalCard ? selectedGoalCard.getAttribute('data-goal') : 'lean_athletic';
+    const goalTitle = selectedGoalCard ? selectedGoalCard.querySelector('.goal-title').textContent : 'Lean & Athletic';
+
+    const userGoalData = {
+      physiqueGoal: goalValue,
+      physiqueGoalTitle: goalTitle,
+      fitnessLevel: fitnessLevelSelect ? fitnessLevelSelect.value : 'intermediate',
+      recommendedExercises: window.currentAIPlan || [],
+      savedAt: new Date().toISOString()
+    };
+
+    localStorage.setItem('shapefit_goals', JSON.stringify(userGoalData));
+
+    // Redirect to Page 3: Schedule & Missed Workout Manager
+    window.location.href = 'schedule.html';
+  }
+
+  function getDietName(code) {
+    switch(code) {
+      case 'egg_veg': return '🥚 Eggitarian (Egg + Indian Veg)';
+      case 'pure_veg': return '🥗 100% Pure Indian Veg';
+      case 'non_veg': return '🍗 Non-Veg + Indian Veg';
+      default: return '🥗 Indian Vegetarian';
+    }
+  }
+
+  function getLocalAIExercises(goal, time, desk) {
+    const defaultList = [
+      {'name': 'Bodyweight Push-ups / Desk Press', 'category': 'Upper Body', 'sets': 3, 'reps': '12-15 reps', 'icon': 'fa-dumbbell', 'reason': 'Builds chest & shoulder stability for coding posture.'},
+      {'name': 'Desk Mountain Climbers', 'category': 'Cardio & Core', 'sets': 3, 'reps': '45 secs', 'icon': 'fa-running', 'reason': 'High calorie burn without joint stress after sitting.'},
+      {'name': 'Plank to Scapular Pulls', 'category': 'Core & Posture', 'sets': 3, 'reps': '60 secs', 'icon': 'fa-shield-alt', 'reason': 'Strengthens core and reverses slouching.'},
+      {'name': 'Glute Bridges (Chair/Floor)', 'category': 'Lower Body', 'sets': 3, 'reps': '15 reps', 'icon': 'fa-bolt', 'reason': 'Re-activates dormant glutes from sitting.'}
+    ];
+
+    return {
+      exercises: defaultList,
+      ai_summary: {
+        goal_title: goal.replace('_', ' ').toUpperCase(),
+        daily_duration: `${time} minutes`,
+        recommended_frequency: '4-5 Days / Week',
+        ai_insight: `Customized routine to balance your ${desk} hours of desk sitting and hit your ${goal.replace('_', ' ')} target.`
+      }
+    };
+  }
+});

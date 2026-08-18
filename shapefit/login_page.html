@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShapeFit - IT Professional Onboarding & Login</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Ambient Light Effects -->
+  <div class="bg-ambient">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <div class="page-container">
+    
+    <!-- Header / Branding -->
+    <header class="brand-header">
+      <div class="logo-badge">
+        <i class="fas fa-bolt"></i> ShapeFit IT Edition
+      </div>
+      <h1>Smart Fitness for <span>IT Professionals</span></h1>
+      <p>Adaptive workouts for long desk hours, missed schedule recalculation, and tailored Indian diet plans.</p>
+    </header>
+
+    <!-- Main Auth Card -->
+    <main class="auth-card">
+      
+      <!-- Step Indicator Bar -->
+      <div class="step-indicator">
+        <div class="step-progress-fill" id="stepProgressFill"></div>
+        <div class="step-item active" data-step="1" id="stepIndicator1">
+          <div class="step-number">1</div>
+          <span class="step-label">Account</span>
+        </div>
+        <div class="step-item" data-step="2" id="stepIndicator2">
+          <div class="step-number">2</div>
+          <span class="step-label">Diet Choice</span>
+        </div>
+        <div class="step-item" data-step="3" id="stepIndicator3">
+          <div class="step-number">3</div>
+          <span class="step-label">Desk Routine</span>
+        </div>
+      </div>
+
+      <form id="shapefitLoginForm" onsubmit="return false;">
+        
+        <!-- STEP 1: IT Professional Identity -->
+        <div class="form-section active" id="step1Section">
+          <h2 class="section-title"><i class="fas fa-user-astronaut"></i> IT Credentials & Role</h2>
+          <p class="section-desc">Tell us a bit about your tech role so we can estimate desk strain and energy drops.</p>
+          
+          <div class="input-grid">
+            <div class="input-group">
+              <label class="input-label" for="userName"><i class="fas fa-user"></i> Full Name</label>
+              <input type="text" id="userName" class="input-field" placeholder="e.g. Rahul Sharma" required>
+            </div>
+            
+            <div class="input-group">
+              <label class="input-label" for="userEmail"><i class="fas fa-envelope"></i> Work Email</label>
+              <input type="email" id="userEmail" class="input-field" placeholder="e.g. rahul@techcompany.com" required>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="itRole"><i class="fas fa-laptop-code"></i> IT Specialization / Role</label>
+              <select id="itRole" class="input-field">
+                <option value="Software Engineer (Frontend/Fullstack)">Software Engineer (Frontend/Backend/Fullstack)</option>
+                <option value="DevOps & Cloud Engineer">DevOps & Cloud Systems Architect</option>
+                <option value="UI/UX Product Designer">UI/UX Product Designer</option>
+                <option value="Data Scientist & AI Engineer">Data Scientist & AI Engineer</option>
+                <option value="QA / Test Automation Specialist">QA / Test Automation Specialist</option>
+                <option value="Tech Lead / Engineering Manager">Tech Lead / Engineering Manager</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="workShift"><i class="fas fa-clock"></i> Typical Work Shift</label>
+              <select id="workShift" class="input-field">
+                <option value="General Shift (9 AM - 6 PM)">General Day Shift (9:00 AM - 6:00 PM)</option>
+                <option value="US / Night Shift (6 PM - 3 AM)">US / Night Shift (6:00 PM - 3:00 AM)</option>
+                <option value="UK Shift (1:30 PM - 10:30 PM)">UK Shift (1:30 PM - 10:30 PM)</option>
+                <option value="Flexible / High Sprint Crunch">Flexible Hours (Sprint / Release Crunch)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Indian Diet Preference Selection -->
+        <div class="form-section" id="step2Section">
+          <h2 class="section-title"><i class="fas fa-utensils"></i> Select Your Indian Diet Preference</h2>
+          <p class="section-desc">We customize macro recommendations and quick desk-friendly meal ideas based on your diet choice.</p>
+          
+          <div class="diet-grid">
+            
+            <!-- Diet Option 1 -->
+            <label class="diet-card selected" data-diet="egg_veg">
+              <input type="radio" name="dietOption" value="egg_veg" checked>
+              <div class="diet-icon-badge">🥚</div>
+              <div class="diet-title">Egg in Diet + Indian Veg</div>
+              <div class="diet-desc">Includes boiled eggs, egg scrambles, omelets along with traditional Indian vegetarian meals (dal, paneer, roti, sabzi).</div>
+              <span class="diet-tag tag-egg"><i class="fas fa-egg"></i> Eggitarian</span>
+            </label>
+
+            <!-- Diet Option 2 -->
+            <label class="diet-card" data-diet="pure_veg">
+              <input type="radio" name="dietOption" value="pure_veg">
+              <div class="diet-icon-badge">🥗</div>
+              <div class="diet-title">Pure Indian Veg</div>
+              <div class="diet-desc">100% vegetarian meals rich in paneer, lentils, chickpeas, sprouts, curd, millets, and green leafy vegetables.</div>
+              <span class="diet-tag tag-veg"><i class="fas fa-leaf"></i> 100% Pure Veg</span>
+            </label>
+
+            <!-- Diet Option 3 -->
+            <label class="diet-card" data-diet="non_veg">
+              <input type="radio" name="dietOption" value="non_veg">
+              <div class="diet-icon-badge">🍗</div>
+              <div class="diet-title">Non-Veg + Indian Veg</div>
+              <div class="diet-desc">Lean chicken, fish curries, egg dishes combined with healthy Indian vegetarian staples and salads.</div>
+              <span class="diet-tag tag-nonveg"><i class="fas fa-drumstick-bite"></i> Non-Veg & Veg</span>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- STEP 3: Office Routine & Daily Time Allocation -->
+        <div class="form-section" id="step3Section">
+          <h2 class="section-title"><i class="fas fa-chair"></i> Desk Routine & Available Time</h2>
+          <p class="section-desc">Help us recalculate exercises whenever meetings or code deploys disrupt your schedule.</p>
+          
+          <div class="routine-grid">
+            
+            <!-- Available Workout Time -->
+            <div class="routine-card">
+              <div class="slider-container">
+                <div class="slider-header">
+                  <label class="input-label" for="exerciseTime"><i class="fas fa-stopwatch"></i> Daily Available Exercise Time</label>
+                  <span class="slider-value" id="timeDisplay">30 Mins / Day</span>
+                </div>
+                <input type="range" id="exerciseTime" class="range-slider" min="15" max="90" step="5" value="30">
+                <p style="font-size: 0.78rem; color: var(--text-subtle); margin-top: 0.4rem;">
+                  *Our smart algorithm auto-chunks workouts if you only have 15-20 mins between meetings!
+                </p>
+              </div>
+            </div>
+
+            <!-- Desk Sitting Hours -->
+            <div class="routine-card">
+              <div class="slider-container">
+                <div class="slider-header">
+                  <label class="input-label" for="deskHours"><i class="fas fa-desktop"></i> Desk Sitting Hours / Day</label>
+                  <span class="slider-value" id="deskHoursDisplay">8 Hours</span>
+                </div>
+                <input type="range" id="deskHours" class="range-slider" min="4" max="14" step="1" value="8">
+                <p style="font-size: 0.78rem; color: var(--text-subtle); margin-top: 0.4rem;">
+                  *We add cervical & lumbar posture stretch micro-breaks for high desk hours.
+                </p>
+              </div>
+            </div>
+
+            <!-- Preferred Time Window -->
+            <div class="input-group">
+              <label class="input-label" for="workoutWindow"><i class="fas fa-calendar-alt"></i> Preferred Exercise Window</label>
+              <select id="workoutWindow" class="input-field">
+                <option value="Morning (Before Standup)">Early Morning (Before 9 AM Standup)</option>
+                <option value="Mid-day (Lunch Stretch Break)">Mid-Day Break (Lunch & Stretch)</option>
+                <option value="Evening (Post Shift 6 PM - 8 PM)">Evening (Post Shift 6 PM - 8 PM)</option>
+                <option value="Late Night (Post Deployment)">Late Night (Post Code Deployment)</option>
+              </select>
+            </div>
+
+            <!-- Fatigue & Desk Strain -->
+            <div class="input-group">
+              <label class="input-label" for="fatigueLevel"><i class="fas fa-battery-half"></i> Current Screen & Posture Strain</label>
+              <select id="fatigueLevel" class="input-field">
+                <option value="Low (Feeling Energetic)">Low (Good Energy)</option>
+                <option value="Moderate (Eye strain & Neck stiffness)">Moderate (Eye strain & Neck stiffness)</option>
+                <option value="High (Lower back pain & High fatigue)">High (Lower back tightness & burnout)</option>
+              </select>
+            </div>
+
+            <!-- NEW: Detailed Office Routine Description Text Area -->
+            <div class="input-group full-width" style="margin-top: 0.5rem;">
+              <label class="input-label" for="routineDescription">
+                <i class="fas fa-align-left"></i> Describe Your Office Working Routine & Exercise Availability (In Detail)
+              </label>
+              <textarea id="routineDescription" class="input-field" rows="4" 
+                        placeholder="Describe your exact office routine here, e.g., 'I work 9 AM to 6 PM with client calls between 2-4 PM. I get 30 mins free around 7 PM to exercise, but sometimes production bugs delay me...'"></textarea>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Toast Banner -->
+        <div id="toastMsg" class="toast-msg"></div>
+
+        <!-- Bottom Action Row -->
+        <div class="button-row">
+          <div style="display: flex; gap: 0.6rem;">
+            <button type="button" class="btn btn-demo" id="btnDemo">
+              <i class="fas fa-magic"></i> Fill Demo Profile
+            </button>
+            <a href="dashboard.html" class="btn btn-secondary" style="font-size: 0.82rem;">
+              <i class="fas fa-th-large"></i> ⚡ 1-Click All Features Hub
+            </a>
+          </div>
+          
+          <div style="display: flex; gap: 0.8rem;">
+            <button type="button" class="btn btn-secondary" id="btnPrev" style="visibility: hidden;">
+              <i class="fas fa-arrow-left"></i> Back
+            </button>
+            <button type="button" class="btn btn-primary" id="btnNext">
+              Next: Diet Choice <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+      </form>
+    </main>
+
+  </div>
+
+  <script src="js/login.js"></script>
+</body>
+</html>

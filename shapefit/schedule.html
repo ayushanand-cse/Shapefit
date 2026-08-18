@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShapeFit - Custom Exercise & Schedule Editor</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- FontAwesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Ambient Light Effects -->
+  <div class="bg-ambient">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <nav class="top-navbar">
+    <a href="login_page.html" class="nav-brand">
+      <i class="fas fa-bolt" style="color: var(--accent-primary);"></i> ShapeFit <span>AI</span>
+    </a>
+    <div class="nav-links">
+      <a href="login_page.html" class="nav-link"><i class="fas fa-user"></i> Profile & Diet</a>
+      <a href="goals.html" class="nav-link"><i class="fas fa-bullseye"></i> Physique Goals</a>
+      <a href="schedule.html" class="nav-link active"><i class="fas fa-sliders-h"></i> Schedule Editor</a>
+    </div>
+    <div class="user-badge-nav">
+      <i class="fas fa-bullseye"></i>
+      <span id="targetGoalBadge">Lean & Athletic</span>
+    </div>
+  </nav>
+
+  <div class="page-container">
+
+    <!-- Header / Branding -->
+    <header class="brand-header">
+      <div class="logo-badge">
+        <i class="fas fa-sliders-h"></i> Step 3: Interactive Exercise Customizer
+      </div>
+      <h1>Edit & Fine-Tune <span>Your Routine</span></h1>
+      <p id="userSummaryText">Adjust sets, reps, and allocated time to match your exact schedule and daily energy levels.</p>
+    </header>
+
+    <!-- Main Editor Grid Layout -->
+    <div class="editor-layout">
+      
+      <!-- Main Column: Editable Exercise Cards -->
+      <main class="main-glass-card" style="margin-bottom: 0;">
+        
+        <!-- Real-Time Time Budget Gauge -->
+        <div class="time-gauge-card">
+          <div class="gauge-header">
+            <div>
+              <span class="gauge-title"><i class="fas fa-stopwatch"></i> Total Daily Workout Time</span>
+              <div style="font-size: 0.8rem; color: var(--text-muted);" id="maxTimeLimitText">30 Mins Max Limit</div>
+            </div>
+            <div class="gauge-value" id="totalTimeDisplay">25 Mins</div>
+          </div>
+          
+          <div class="gauge-bar-bg">
+            <div class="gauge-bar-fill" id="timeProgressBar"></div>
+          </div>
+
+          <div id="timeStatusMsg" style="font-size: 0.83rem;">
+            <!-- Real-time time alert message -->
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem;">
+          <h2 class="section-title" style="margin: 0;"><i class="fas fa-list-ul"></i> Your Active Workout Routine</h2>
+          <button type="button" class="btn btn-demo" id="btnResetPlan" style="font-size: 0.8rem; padding: 0.4rem 0.9rem;">
+            <i class="fas fa-undo"></i> Reset to AI Defaults
+          </button>
+        </div>
+
+        <!-- Editable Exercises Container -->
+        <div id="exerciseListContainer">
+          <!-- Dynamically populated via schedule.js -->
+        </div>
+
+        <!-- Add Custom Exercise Button -->
+        <button type="button" class="btn btn-secondary" id="btnAddExercise" style="width: 100%; justify-content: center; margin-top: 1rem;">
+          <i class="fas fa-plus-circle"></i> Add Custom Exercise Block
+        </button>
+
+        <!-- Toast Status Banner -->
+        <div id="toastMsg" class="toast-msg"></div>
+
+        <!-- Bottom Actions -->
+        <div class="button-row" style="margin-top: 2rem;">
+          <a href="goals.html" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Back to Goals
+          </a>
+          <button type="button" class="btn btn-primary" id="btnSaveCustomPlan">
+            Save Custom Plan & Open Missed Workout Tracker <i class="fas fa-check-circle"></i>
+          </button>
+        </div>
+
+      </main>
+
+      <!-- Sidebar: Quick Add Library -->
+      <aside class="library-sidebar">
+        <h3 style="font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 0.3rem;">
+          <i class="fas fa-book-open" style="color: var(--accent-primary);"></i> Exercise Library
+        </h3>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.2rem;">
+          Click <strong>+</strong> to add extra desk stretches, core, or cardio exercises to your schedule.
+        </p>
+
+        <div id="libraryContainer">
+          <!-- Dynamically populated via schedule.js -->
+        </div>
+      </aside>
+
+    </div>
+
+  </div>
+
+  <script src="js/schedule.js"></script>
+</body>
+</html>

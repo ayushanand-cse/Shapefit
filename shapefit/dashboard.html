@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShapeFit - Unified IT Fitness Command Center</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- FontAwesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Ambient Light Effects -->
+  <div class="bg-ambient">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <nav class="top-navbar">
+    <a href="dashboard.html" class="nav-brand">
+      <i class="fas fa-bolt" style="color: var(--accent-primary);"></i> ShapeFit <span>Hub</span>
+    </a>
+    <div class="nav-links">
+      <a href="dashboard.html" class="nav-link active"><i class="fas fa-th-large"></i> Command Hub</a>
+      <a href="login_page.html" class="nav-link"><i class="fas fa-user"></i> Profile & Diet</a>
+      <a href="goals.html" class="nav-link"><i class="fas fa-bullseye"></i> Physique Goals</a>
+      <a href="schedule.html" class="nav-link"><i class="fas fa-sliders-h"></i> Schedule Editor</a>
+      <a href="leaderboard.html" class="nav-link"><i class="fas fa-trophy"></i> Leaderboard & Share</a>
+      <a href="missed_workout.html" class="nav-link"><i class="fas fa-redo"></i> Missed Workouts</a>
+    </div>
+    <div class="user-badge-nav">
+      <i class="fas fa-fire" style="color: #ff9100;"></i>
+      <span>14 Day Streak</span>
+    </div>
+  </nav>
+
+  <div class="page-container">
+
+    <!-- Header / Branding -->
+    <header class="brand-header">
+      <div class="logo-badge">
+        <i class="fas fa-rocket"></i> All-In-One Quick Access Hub
+      </div>
+      <h1>Welcome Back, <span id="dashWelcomeName">Rahul Sharma</span></h1>
+      <p style="margin-bottom: 1rem;">Access all exercise recommendations, diet macros, schedule editors, and leaderboards in 1 click!</p>
+      
+      <!-- Tech Profile Pills -->
+      <div style="display: flex; justify-content: center; gap: 0.8rem; flex-wrap: wrap;">
+        <span class="ai-chip"><i class="fas fa-laptop-code"></i> <span id="dashRoleTag">Software Engineer</span></span>
+        <span class="ai-chip"><i class="fas fa-utensils"></i> <span id="dashDietTag">Eggitarian</span></span>
+        <span class="ai-chip"><i class="fas fa-chair"></i> <span id="dashDeskTag">9 hrs/day desk sitting</span></span>
+      </div>
+    </header>
+
+    <!-- 1-CLICK QUICK ACCESS COMMAND RIBBON -->
+    <section class="quick-action-ribbon">
+      <div class="quick-action-btn" id="btnQuickAI">
+        <i class="fas fa-robot quick-action-icon"></i>
+        <span class="quick-action-label">AI Plan Generator</span>
+        <span class="quick-action-sub">1-Click Auto Plan</span>
+      </div>
+
+      <div class="quick-action-btn" id="btnQuickEdit">
+        <i class="fas fa-sliders-h quick-action-icon" style="color: var(--accent-secondary);"></i>
+        <span class="quick-action-label">Edit Schedule</span>
+        <span class="quick-action-sub">Adjust Sets & Reps</span>
+      </div>
+
+      <div class="quick-action-btn" id="btnQuickMissed">
+        <i class="fas fa-redo quick-action-icon" style="color: var(--accent-orange);"></i>
+        <span class="quick-action-label">Missed Workouts</span>
+        <span class="quick-action-sub">Adaptive Recalculate</span>
+      </div>
+
+      <div class="quick-action-btn" id="btnQuickShare">
+        <i class="fas fa-camera quick-action-icon" style="color: var(--accent-purple);"></i>
+        <span class="quick-action-label">Export Story Card</span>
+        <span class="quick-action-sub">Insta & WhatsApp</span>
+      </div>
+
+      <div class="quick-action-btn" id="btnQuickLeaderboard">
+        <i class="fas fa-trophy quick-action-icon" style="color: #ffd700;"></i>
+        <span class="quick-action-label">IT Leaderboard</span>
+        <span class="quick-action-sub">Check Rank & Streak</span>
+      </div>
+    </section>
+
+    <!-- UNIFIED DASHBOARD 2x2 WIDGET GRID -->
+    <div class="dashboard-grid">
+      
+      <!-- Widget 1: Today's Interactive Exercise Checklist -->
+      <div class="dash-widget">
+        <div class="dash-widget-header">
+          <div class="dash-widget-title"><i class="fas fa-list-check" style="color: var(--accent-primary);"></i> Today's Exercises</div>
+          <a href="schedule.html" class="btn-swap-ex"><i class="fas fa-pencil-alt"></i> Customize</a>
+        </div>
+        
+        <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1rem;">
+          Check off exercises as you finish them during work breaks!
+        </p>
+
+        <div id="todayWorkoutList">
+          <!-- Dynamically populated via dashboard.js -->
+        </div>
+      </div>
+
+      <!-- Widget 2: Diet & Macro Breakdown -->
+      <div class="dash-widget">
+        <div class="dash-widget-header">
+          <div class="dash-widget-title"><i class="fas fa-utensils" style="color: var(--accent-green);"></i> Indian Diet & Macro Targets</div>
+          <a href="login_page.html" class="btn-swap-ex"><i class="fas fa-sync-alt"></i> Change Diet</a>
+        </div>
+
+        <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 1rem;">
+          Calculated macros based on your diet choice:
+        </p>
+
+        <div id="dietWidgetContainer">
+          <!-- Dynamically populated via dashboard.js -->
+        </div>
+      </div>
+
+      <!-- Widget 3: Desk Sitting & Posture Recovery Gauge -->
+      <div class="dash-widget">
+        <div class="dash-widget-header">
+          <div class="dash-widget-title"><i class="fas fa-chair" style="color: var(--accent-secondary);"></i> Desk Strain & Posture Meter</div>
+          <span class="ex-sets-badge">Optimal Fit</span>
+        </div>
+
+        <div style="background: rgba(0, 0, 0, 0.2); padding: 1rem; border-radius: var(--radius-md); margin-bottom: 1rem;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.4rem;">
+            <span>Cervical Spine Health</span>
+            <span style="color: var(--accent-green);">88% Good</span>
+          </div>
+          <div class="gauge-bar-bg" style="margin: 0;">
+            <div class="gauge-bar-fill" style="width: 88%; background: var(--accent-green);"></div>
+          </div>
+        </div>
+
+        <p style="font-size: 0.83rem; color: var(--text-muted);">
+          🔔 <strong>Desk Reminder:</strong> Take a 2-minute cervical neck stretch break after your upcoming 2:00 PM sprint review meeting.
+        </p>
+      </div>
+
+      <!-- Widget 4: Active Streak & Community Rank -->
+      <div class="dash-widget">
+        <div class="dash-widget-header">
+          <div class="dash-widget-title"><i class="fas fa-fire" style="color: var(--accent-orange);"></i> Streak & IT Ranking</div>
+          <a href="leaderboard.html" class="btn-swap-ex"><i class="fas fa-eye"></i> View All</a>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-around; padding: 1rem 0;">
+          <div style="text-align: center;">
+            <div style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 900; color: #ff9100;">
+              🔥 14
+            </div>
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted);">ACTIVE DAY STREAK</div>
+          </div>
+
+          <div style="height: 50px; width: 1px; background: var(--border-light);"></div>
+
+          <div style="text-align: center;">
+            <div style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 900; color: var(--accent-primary);">
+              #4
+            </div>
+            <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted);">GLOBAL IT RANK</div>
+          </div>
+        </div>
+
+        <a href="leaderboard.html" class="btn btn-secondary" style="width: 100%; justify-content: center; margin-top: 0.5rem; font-size: 0.85rem;">
+          <i class="fas fa-camera"></i> Generate & Share Instagram Story Card
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Toast Banner -->
+    <div id="toastMsg" class="toast-msg"></div>
+
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

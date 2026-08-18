@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShapeFit - Physique Goals & AI Exercise Generator</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- FontAwesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Ambient Light Effects -->
+  <div class="bg-ambient">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <nav class="top-navbar">
+    <a href="login_page.html" class="nav-brand">
+      <i class="fas fa-bolt" style="color: var(--accent-primary);"></i> ShapeFit <span>AI</span>
+    </a>
+    <div class="nav-links">
+      <a href="login_page.html" class="nav-link"><i class="fas fa-user"></i> Profile & Diet</a>
+      <a href="goals.html" class="nav-link active"><i class="fas fa-bullseye"></i> Physique Goals</a>
+      <a href="schedule.html" class="nav-link"><i class="fas fa-calendar-alt"></i> Schedule Manager</a>
+    </div>
+    <div class="user-badge-nav">
+      <i class="fas fa-user-circle"></i>
+      <span id="userDietBadge">🥚 Eggitarian</span>
+    </div>
+  </nav>
+
+  <div class="page-container">
+
+    <!-- Header / Branding -->
+    <header class="brand-header">
+      <div class="logo-badge">
+        <i class="fas fa-robot"></i> Step 2: AI Recommendation Engine
+      </div>
+      <h1 id="userWelcomeText">Target Your <span>Physique Goals</span></h1>
+      <p id="userDeskHoursText">Tell us what body transformation you want, and our AI will prescribe custom desk-friendly routines.</p>
+    </header>
+
+    <!-- Physique Goal Selection Card -->
+    <main class="main-glass-card">
+      
+      <h2 class="section-title"><i class="fas fa-running"></i> Choose Your Primary Physique Goal</h2>
+      <p class="section-desc">Select your desired outcome to tailor calorie burn, muscle engagement, and posture recovery.</p>
+
+      <!-- 4 Goal Selection Cards -->
+      <div class="goal-grid">
+        
+        <!-- Goal 1 -->
+        <label class="goal-card selected" data-goal="lean_athletic">
+          <input type="radio" name="physiqueGoal" value="lean_athletic" checked>
+          <div class="goal-icon-badge">🎯</div>
+          <div class="goal-title">Lean & Athletic</div>
+          <div class="goal-desc">Burn stubborn desk belly fat, tone muscles, and increase core strength.</div>
+          <span class="goal-tag tag-veg"><i class="fas fa-fire"></i> Popular for IT</span>
+        </label>
+
+        <!-- Goal 2 -->
+        <label class="goal-card" data-goal="muscle_gain">
+          <input type="radio" name="physiqueGoal" value="muscle_gain">
+          <div class="goal-icon-badge">💪</div>
+          <div class="goal-title">Muscle & Posture</div>
+          <div class="goal-desc">Build shoulders, chest, and upper back to eliminate keyboard slouching.</div>
+          <span class="goal-tag tag-egg"><i class="fas fa-shield-alt"></i> Posture Reset</span>
+        </label>
+
+        <!-- Goal 3 -->
+        <label class="goal-card" data-goal="endurance_mobility">
+          <input type="radio" name="physiqueGoal" value="endurance_mobility">
+          <div class="goal-icon-badge">🧘</div>
+          <div class="goal-title">Endurance & Mobility</div>
+          <div class="goal-desc">Relieve cervical neck strain, open hip flexors, and boost coding stamina.</div>
+          <span class="goal-tag tag-nonveg"><i class="fas fa-spa"></i> Joint Relief</span>
+        </label>
+
+        <!-- Goal 4 -->
+        <label class="goal-card" data-goal="weight_loss">
+          <input type="radio" name="physiqueGoal" value="weight_loss">
+          <div class="goal-icon-badge">⚡</div>
+          <div class="goal-title">Weight Loss HIIT</div>
+          <div class="goal-desc">Maximal metabolic rate spike in short time windows to shed excess weight.</div>
+          <span class="goal-tag tag-veg"><i class="fas fa-bolt"></i> High Calorie Burn</span>
+        </label>
+
+      </div>
+
+      <!-- Target Focus Zones & Level -->
+      <div class="input-grid" style="margin-top: 1.5rem;">
+        
+        <div class="input-group full-width">
+          <label class="input-label"><i class="fas fa-crosshairs"></i> Priority Focus Body Zones</label>
+          <div class="focus-grid">
+            <label class="focus-item">
+              <input type="checkbox" class="focus-checkbox" value="upper_body" checked>
+              <span>Chest & Shoulders</span>
+            </label>
+            <label class="focus-item">
+              <input type="checkbox" class="focus-checkbox" value="core" checked>
+              <span>Abs & Lumbar Core</span>
+            </label>
+            <label class="focus-item">
+              <input type="checkbox" class="focus-checkbox" value="posture" checked>
+              <span>Cervical Spine & Neck</span>
+            </label>
+            <label class="focus-item">
+              <input type="checkbox" class="focus-checkbox" value="legs">
+              <span>Glutes & Hip Flexors</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="fitnessLevel"><i class="fas fa-layer-group"></i> Current Fitness Level</label>
+          <select id="fitnessLevel" class="input-field">
+            <option value="beginner">Beginner (Desk Stretches + Light Bodyweight)</option>
+            <option value="intermediate" selected>Intermediate (Bodyweight HIIT + Dumbbells)</option>
+            <option value="advanced">Advanced (High Intensity Metabolic Circuits)</option>
+          </select>
+        </div>
+
+        <div class="input-group" style="justify-content: flex-end;">
+          <button type="button" class="btn btn-demo" id="btnGenerateAI" style="margin-top: auto;">
+            <i class="fas fa-sync-alt"></i> Re-generate AI Exercise Plan
+          </button>
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- AI Prescribed Exercises Section -->
+    <section class="main-glass-card">
+      
+      <!-- AI Insight Banner -->
+      <div id="aiInsightBanner"></div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <h2 class="section-title" style="margin: 0;"><i class="fas fa-list-check"></i> AI Prescribed Exercise Plan</h2>
+        <span style="font-size: 0.85rem; color: var(--text-muted);">
+          *Click <strong>Swap Exercise</strong> if you prefer a different movement!
+        </span>
+      </div>
+
+      <!-- Exercise List Grid Container -->
+      <div id="aiExerciseContainer" class="exercise-list-grid">
+        <!-- Dynamically rendered via goals.js -->
+      </div>
+
+      <!-- Navigation Row -->
+      <div class="button-row" style="margin-top: 2rem;">
+        <a href="login_page.html" class="btn btn-secondary">
+          <i class="fas fa-arrow-left"></i> Back to Profile
+        </a>
+        <button type="button" class="btn btn-primary" id="btnSaveGoalNext">
+          Proceed to Schedule & Missed Workout Engine <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+
+    </section>
+
+  </div>
+
+  <script src="js/goals.js"></script>
+</body>
+</html>

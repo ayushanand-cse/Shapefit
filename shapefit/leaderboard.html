@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShapeFit - IT Leaderboard & Social Progress Sharing</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- FontAwesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Ambient Light Effects -->
+  <div class="bg-ambient">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <nav class="top-navbar">
+    <a href="login_page.html" class="nav-brand">
+      <i class="fas fa-bolt" style="color: var(--accent-primary);"></i> ShapeFit <span>AI</span>
+    </a>
+    <div class="nav-links">
+      <a href="login_page.html" class="nav-link"><i class="fas fa-user"></i> Profile & Diet</a>
+      <a href="goals.html" class="nav-link"><i class="fas fa-bullseye"></i> Physique Goals</a>
+      <a href="schedule.html" class="nav-link"><i class="fas fa-sliders-h"></i> Schedule Editor</a>
+      <a href="leaderboard.html" class="nav-link active"><i class="fas fa-trophy"></i> Leaderboard & Share</a>
+    </div>
+    <div class="user-badge-nav">
+      <i class="fas fa-fire" style="color: #ff9100;"></i>
+      <span id="userStreakNav">14 Day Streak</span>
+    </div>
+  </nav>
+
+  <div class="page-container">
+
+    <!-- Header / Branding -->
+    <header class="brand-header">
+      <div class="logo-badge">
+        <i class="fas fa-trophy"></i> Step 4: Community Leaderboard & Progress Sharing
+      </div>
+      <h1>Compare Ranks & <span>Share Progress</span></h1>
+      <p>Compete with fellow IT professionals, track daily workout streaks, and export high-res story cards for Instagram & WhatsApp!</p>
+    </header>
+
+    <!-- Stat Highlights Row -->
+    <div class="leaderboard-stats-grid">
+      <div class="stat-box">
+        <div class="stat-icon icon-fire"><i class="fas fa-fire"></i></div>
+        <div>
+          <div class="stat-val" id="userStreakDisplay">14 Days</div>
+          <div class="stat-lbl">Active Daily Streak</div>
+        </div>
+      </div>
+
+      <div class="stat-box">
+        <div class="stat-icon icon-trophy"><i class="fas fa-trophy"></i></div>
+        <div>
+          <div class="stat-val" id="userRankBadge">#4</div>
+          <div class="stat-lbl">Global IT Rank</div>
+        </div>
+      </div>
+
+      <div class="stat-box">
+        <div class="stat-icon icon-dumbbell"><i class="fas fa-dumbbell"></i></div>
+        <div>
+          <div class="stat-val">28 Sessions</div>
+          <div class="stat-lbl">Workouts Completed</div>
+        </div>
+      </div>
+
+      <div class="stat-box">
+        <div class="stat-icon icon-heart"><i class="fas fa-chair"></i></div>
+        <div>
+          <div class="stat-val">88%</div>
+          <div class="stat-lbl">Desk Posture Score</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Leaderboard Table Card -->
+    <main class="main-glass-card">
+      
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <h2 class="section-title" style="margin: 0;"><i class="fas fa-medal"></i> IT Fitness Leaderboard</h2>
+          <p class="section-desc" style="margin: 0;">Ranked by consistency, streak maintenance, and posture recovery.</p>
+        </div>
+
+        <div style="display: flex; gap: 0.8rem; align-items: center;">
+          <label style="font-size: 0.85rem; color: var(--text-muted);"><i class="fas fa-filter"></i> Filter Role:</label>
+          <select id="roleFilterSelect" class="input-field" style="width: 220px; padding: 0.45rem 0.8rem;">
+            <option value="all">All IT Roles</option>
+            <option value="software">Software Engineers</option>
+            <option value="devops">DevOps & Cloud</option>
+            <option value="data">Data Science & AI</option>
+            <option value="ui/ux">UI/UX Designers</option>
+            <option value="qa">QA Automation</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Cyber Leaderboard Table -->
+      <div class="table-responsive">
+        <table class="cyber-table">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>IT Professional</th>
+              <th>Active Streak</th>
+              <th>Workouts</th>
+              <th>Posture Score</th>
+              <th>Diet Type</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboardTableBody">
+            <!-- Dynamically populated via leaderboard.js -->
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+
+    <!-- Social Story Generator Section -->
+    <section class="main-glass-card">
+      
+      <h2 class="section-title"><i class="fas fa-share-nodes"></i> Share Your Streak on Social Media</h2>
+      <p class="section-desc">Export high-resolution story screenshots styled for Instagram Stories, WhatsApp Status, or LinkedIn.</p>
+
+      <div class="story-share-layout">
+        
+        <!-- Live Story Preview Canvas Box -->
+        <div class="story-card-preview" id="storyCardPreview">
+          <div class="story-brand">
+            <i class="fas fa-bolt"></i> SHAPEFIT IT
+          </div>
+
+          <div class="story-user-header">
+            <div class="story-user-name" id="storyName">Rahul Sharma</div>
+            <div class="story-user-role" id="storyRole">Software Engineer</div>
+          </div>
+
+          <div class="story-streak-circle">
+            <div class="story-streak-val">🔥 <span id="storyStreak">14</span></div>
+            <div class="story-streak-lbl">DAY STREAK</div>
+          </div>
+
+          <div class="story-stats-grid">
+            <div class="story-stat-item">
+              <div>IT Rank</div>
+              <div class="story-stat-val">#4 out of 1,280</div>
+            </div>
+            <div class="story-stat-item">
+              <div>Workouts</div>
+              <div class="story-stat-val"><span id="storyWorkouts">28</span> Completed</div>
+            </div>
+            <div class="story-stat-item">
+              <div>Diet Type</div>
+              <div class="story-stat-val" id="storyDiet">Eggitarian</div>
+            </div>
+            <div class="story-stat-item">
+              <div>Posture Score</div>
+              <div class="story-stat-val" id="storyScore">88%</div>
+            </div>
+          </div>
+
+          <div class="story-quote">
+            "Code Clean. Train Lean."
+          </div>
+        </div>
+
+        <!-- Share Options & Controls -->
+        <div>
+          <h3 style="font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 0.8rem;">
+            1-Click Social Sharing & Story Export
+          </h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+            Showcase your consistency to your colleagues and friends! You can download an auto-generated 9:16 Instagram Story image or share directly to social messaging apps.
+          </p>
+
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <button type="button" class="btn btn-primary" id="btnDownloadStory" style="justify-content: center; padding: 1rem;">
+              <i class="fas fa-camera"></i> 📸 Download Instagram / WhatsApp Story Card (PNG)
+            </button>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem;">
+              <button type="button" class="btn btn-secondary" id="btnShareWhatsApp" style="justify-content: center; font-size: 0.85rem; padding: 0.7rem;">
+                <i class="fab fa-whatsapp" style="color: #25D366;"></i> WhatsApp
+              </button>
+
+              <button type="button" class="btn btn-secondary" id="btnShareInsta" style="justify-content: center; font-size: 0.85rem; padding: 0.7rem;">
+                <i class="fab fa-instagram" style="color: #E1306C;"></i> Instagram
+              </button>
+
+              <button type="button" class="btn btn-secondary" id="btnShareLinkedIn" style="justify-content: center; font-size: 0.85rem; padding: 0.7rem;">
+                <i class="fab fa-linkedin" style="color: #0A66C2;"></i> LinkedIn
+              </button>
+            </div>
+          </div>
+
+          <!-- Toast Banner -->
+          <div id="toastMsg" class="toast-msg" style="margin-top: 1.5rem;"></div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+  <!-- Head-to-Head Comparison Modal -->
+  <div class="modal-overlay" id="compareModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeCompareModal()">&times;</button>
+      <h2 id="compareTitle" style="font-family: var(--font-heading);"><i class="fas fa-arrows-left-right"></i> Head-to-Head Comparison</h2>
+      <p style="color: var(--text-muted); font-size: 0.88rem;">Detailed comparison of workout consistency and desk posture recovery.</p>
+      
+      <div id="compareDetails">
+        <!-- Rendered via leaderboard.js -->
+      </div>
+    </div>
+  </div>
+
+  <script src="js/leaderboard.js"></script>
+</body>
+</html>
