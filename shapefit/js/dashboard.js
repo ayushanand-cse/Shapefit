@@ -140,7 +140,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const todayWorkoutList = document.getElementById('todayWorkoutList');
     if (!todayWorkoutList) return;
 
-    let exercises = userGoals.recommendedExercises || [];
+    const customSched = JSON.parse(localStorage.getItem('shapefit_custom_schedule'));
+    let exercises = (customSched && customSched.exercises && customSched.exercises.length > 0) 
+      ? customSched.exercises 
+      : (userGoals.recommendedExercises || []);
+
+    const savedChecklist = JSON.parse(localStorage.getItem('shapefit_today_checklist')) || {};
+    exercises.forEach((ex, idx) => {
+      if (savedChecklist[idx] !== undefined) {
+        ex.completed = savedChecklist[idx];
+      }
+    });
+
     if (exercises.length === 0) {
       todayWorkoutList.innerHTML = '<p class="text-muted">No exercises set. Click AI Generator to create your plan!</p>';
       return;
@@ -167,11 +178,30 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   window.toggleExerciseDone = function(idx) {
-    if (userGoals.recommendedExercises && userGoals.recommendedExercises[idx]) {
-      userGoals.recommendedExercises[idx].completed = !userGoals.recommendedExercises[idx].completed;
-      localStorage.setItem('shapefit_goals', JSON.stringify(userGoals));
+    const customSched = JSON.parse(localStorage.getItem('shapefit_custom_schedule'));
+    let exercises = (customSched && customSched.exercises && customSched.exercises.length > 0) 
+      ? customSched.exercises 
+      : (userGoals.recommendedExercises || []);
+
+    if (exercises[idx]) {
+      const newStatus = !exercises[idx].completed;
+      exercises[idx].completed = newStatus;
+
+      const savedChecklist = JSON.parse(localStorage.getItem('shapefit_today_checklist')) || {};
+      savedChecklist[idx] = newStatus;
+      localStorage.setItem('shapefit_today_checklist', JSON.stringify(savedChecklist));
+
+      if (userGoals.recommendedExercises && userGoals.recommendedExercises[idx]) {
+        userGoals.recommendedExercises[idx].completed = newStatus;
+        localStorage.setItem('shapefit_goals', JSON.stringify(userGoals));
+      }
+      if (customSched && customSched.exercises && customSched.exercises[idx]) {
+        customSched.exercises[idx].completed = newStatus;
+        localStorage.setItem('shapefit_custom_schedule', JSON.stringify(customSched));
+      }
+
       renderTodayWorkoutWidget();
-      showToast(userGoals.recommendedExercises[idx].completed ? '🎉 Great job! Exercise completed.' : 'Exercise unmarked.');
+      showToast(newStatus ? '🎉 Great job! Exercise completed.' : 'Exercise unmarked.');
     }
   };
 
