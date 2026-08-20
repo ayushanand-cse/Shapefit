@@ -126,6 +126,8 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
+  flex-wrap: wrap;
+  gap: 0.8rem;
 }
 
 .nav-brand {
@@ -147,8 +149,9 @@ body {
 
 .nav-links {
   display: flex;
-  gap: 1.5rem;
+  gap: 1.2rem;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .nav-link {
