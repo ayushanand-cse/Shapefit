@@ -1716,3 +1716,50 @@ select.input-field option {
   margin-top: 1rem;
   text-align: center;
 }
+
+/* Missed Workout Component Styles */
+.missed-ex-item {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.2rem;
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.missed-ex-item:hover {
+  border-color: var(--accent-orange);
+  background: rgba(255, 145, 0, 0.08);
+}
+
+.missed-info {
+  flex-grow: 1;
+}
+
+.missed-title {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--text-main);
+}
+
+.missed-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.status-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.3rem 0.8rem;
+  border-radius: 50px;
+}
+
+.status-missed {
+  background: rgba(255, 145, 0, 0.15);
+  color: #ff9100;
+  border: 1px solid rgba(255, 145, 0, 0.3);
+}

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShapeFit - Missed Workout Adaptive Recalculator</title>
+  <link rel="stylesheet" href="css/style.css">
+  <!-- FontAwesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Ambient Light Effects -->
+  <div class="bg-ambient">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- Top Navigation Header (Unified Navbar) -->
+  <nav class="top-navbar">
+    <a href="dashboard.html" class="nav-brand">
+      <i class="fas fa-bolt" style="color: var(--accent-primary);"></i> ShapeFit <span>Hub</span>
+    </a>
+    <div class="nav-links">
+      <a href="dashboard.html" class="nav-link"><i class="fas fa-th-large"></i> Command Hub</a>
+      <a href="login_page.html" class="nav-link"><i class="fas fa-user"></i> Profile & Diet</a>
+      <a href="goals.html" class="nav-link"><i class="fas fa-bullseye"></i> Physique Goals</a>
+      <a href="schedule.html" class="nav-link"><i class="fas fa-sliders-h"></i> Schedule Editor</a>
+      <a href="leaderboard.html" class="nav-link"><i class="fas fa-trophy"></i> Leaderboard & Share</a>
+      <a href="missed_workout.html" class="nav-link active"><i class="fas fa-redo"></i> Missed Workouts</a>
+    </div>
+    <div class="user-badge-nav">
+      <i class="fas fa-redo" style="color: #ff9100;"></i>
+      <span>Adaptive Engine</span>
+    </div>
+  </nav>
+
+  <div class="page-container">
+
+    <!-- Header / Branding -->
+    <header class="brand-header">
+      <div class="logo-badge">
+        <i class="fas fa-redo"></i> Step 5: Adaptive Schedule Recalculator
+      </div>
+      <h1>Missed a Workout? <span>Recalculate & Rebalance</span></h1>
+      <p>Sprint crunches and production bugs happen. Select your missed exercises below, and our AI will dynamically redistribute your workout volume without overloading your schedule.</p>
+    </header>
+
+    <!-- Main Recalculation Card -->
+    <main class="main-glass-card">
+      
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <h2 class="section-title" style="margin: 0;"><i class="fas fa-list-check"></i> Select Missed Exercises</h2>
+          <p class="section-desc" style="margin: 0;">Check the exercise blocks you missed today or during your shift.</p>
+        </div>
+
+        <div style="display: flex; gap: 0.8rem; align-items: center;">
+          <label style="font-size: 0.85rem; color: var(--text-muted);"><i class="fas fa-calendar-day"></i> Remaining Working Days:</label>
+          <select id="remainingDays" class="input-field" style="width: 180px; padding: 0.45rem 0.8rem;">
+            <option value="1">1 Day Left</option>
+            <option value="2">2 Days Left</option>
+            <option value="3" selected>3 Days Left</option>
+            <option value="4">4 Days Left</option>
+            <option value="5">5 Days Left</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Container for Checklist of Exercises -->
+      <div id="missedListContainer">
+        <!-- Dynamically populated via missed_workout.js -->
+      </div>
+
+      <!-- Recalculate Button -->
+      <button type="button" class="btn btn-primary" id="btnRecalculate" style="width: 100%; justify-content: center; margin-top: 1.5rem; padding: 1rem; font-size: 1rem;">
+        <i class="fas fa-magic"></i> ⚡ Recalculate & Rebalance Workout Routine
+      </button>
+
+      <!-- Toast Banner -->
+      <div id="toastMsg" class="toast-msg" style="margin-top: 1rem;"></div>
+
+      <!-- Dynamic AI Recalculation Output Container -->
+      <div id="recalculationResults">
+        <!-- Dynamically populated after clicking recalculate -->
+      </div>
+
+      <!-- Bottom Navigation Row -->
+      <div class="button-row" style="margin-top: 2rem;">
+        <a href="schedule.html" class="btn btn-secondary">
+          <i class="fas fa-arrow-left"></i> Back to Schedule Editor
+        </a>
+        <a href="dashboard.html" class="btn btn-primary">
+          Return to Command Hub <i class="fas fa-th-large"></i>
+        </a>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="js/missed_workout.js"></script>
+</body>
+</html>
