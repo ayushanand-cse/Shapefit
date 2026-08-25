@@ -119,7 +119,215 @@
             </tr>
           </thead>
           <tbody id="leaderboardTableBody">
-            <!-- Dynamically populated via leaderboard.js -->
+            <!-- Rank 1 -->
+            <tr>
+              <td><span class="rank-badge rank-gold">#1</span></td>
+              <td>
+                <div class="table-user-info">
+                  <span class="user-avatar">👩‍💻</span>
+                  <div>
+                    <div class="user-name-title">Ananya Roy</div>
+                    <div class="user-sub-role">DevOps Architect</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="streak-flame"><i class="fas fa-fire"></i> 42 Days</span></td>
+              <td>84 Workouts</td>
+              <td>
+                <div class="score-progress-box">
+                  <span style="font-weight: 700; color: var(--accent-green);">98%</span>
+                  <div class="mini-score-bar">
+                    <div class="mini-score-fill" style="width: 98%;"></div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="diet-pill">🥗 Pure Indian Veg</span></td>
+              <td>
+                <button type="button" class="btn-compare-sm" onclick="compareWithUser(0)">
+                  <i class="fas fa-arrows-left-right"></i> Compare
+                </button>
+              </td>
+            </tr>
+
+            <!-- Rank 2 -->
+            <tr>
+              <td><span class="rank-badge rank-silver">#2</span></td>
+              <td>
+                <div class="table-user-info">
+                  <span class="user-avatar">👨‍💻</span>
+                  <div>
+                    <div class="user-name-title">Vikram Patel</div>
+                    <div class="user-sub-role">Fullstack Engineer</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="streak-flame"><i class="fas fa-fire"></i> 35 Days</span></td>
+              <td>70 Workouts</td>
+              <td>
+                <div class="score-progress-box">
+                  <span style="font-weight: 700; color: var(--accent-green);">95%</span>
+                  <div class="mini-score-bar">
+                    <div class="mini-score-fill" style="width: 95%;"></div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="diet-pill">🥚 Eggitarian</span></td>
+              <td>
+                <button type="button" class="btn-compare-sm" onclick="compareWithUser(1)">
+                  <i class="fas fa-arrows-left-right"></i> Compare
+                </button>
+              </td>
+            </tr>
+
+            <!-- Rank 3 -->
+            <tr>
+              <td><span class="rank-badge rank-bronze">#3</span></td>
+              <td>
+                <div class="table-user-info">
+                  <span class="user-avatar">📊</span>
+                  <div>
+                    <div class="user-name-title">Siddharth Nair</div>
+                    <div class="user-sub-role">Data Scientist</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="streak-flame"><i class="fas fa-fire"></i> 28 Days</span></td>
+              <td>56 Workouts</td>
+              <td>
+                <div class="score-progress-box">
+                  <span style="font-weight: 700; color: var(--accent-green);">92%</span>
+                  <div class="mini-score-bar">
+                    <div class="mini-score-fill" style="width: 92%;"></div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="diet-pill">🍗 Non-Veg + Veg</span></td>
+              <td>
+                <button type="button" class="btn-compare-sm" onclick="compareWithUser(2)">
+                  <i class="fas fa-arrows-left-right"></i> Compare
+                </button>
+              </td>
+            </tr>
+
+            <!-- Rank 4 (Active User) -->
+            <tr class="user-row-highlight">
+              <td><span class="rank-badge">#4</span></td>
+              <td>
+                <div class="table-user-info">
+                  <span class="user-avatar">💻</span>
+                  <div>
+                    <div class="user-name-title">Rahul Sharma <span class="you-tag">YOU</span></div>
+                    <div class="user-sub-role">Software Engineer (Frontend/Fullstack)</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="streak-flame"><i class="fas fa-fire"></i> 14 Days</span></td>
+              <td>28 Workouts</td>
+              <td>
+                <div class="score-progress-box">
+                  <span style="font-weight: 700; color: var(--accent-green);">88%</span>
+                  <div class="mini-score-bar">
+                    <div class="mini-score-fill" style="width: 88%;"></div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="diet-pill">🥚 Eggitarian</span></td>
+              <td>
+                <button type="button" class="btn-compare-sm" onclick="compareWithUser(3)">
+                  <i class="fas fa-arrows-left-right"></i> Compare
+                </button>
+              </td>
+            </tr>
+
+            <!-- Rank 5 -->
+            <tr>
+              <td><span class="rank-badge">#5</span></td>
+              <td>
+                <div class="table-user-info">
+                  <span class="user-avatar">🎨</span>
+                  <div>
+                    <div class="user-name-title">Priya Iyer</div>
+                    <div class="user-sub-role">UI/UX Product Designer</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="streak-flame"><i class="fas fa-fire"></i> 12 Days</span></td>
+              <td>24 Workouts</td>
+              <td>
+                <div class="score-progress-box">
+                  <span style="font-weight: 700; color: var(--accent-green);">86%</span>
+                  <div class="mini-score-bar">
+                    <div class="mini-score-fill" style="width: 86%;"></div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="diet-pill">🥗 Pure Indian Veg</span></td>
+              <td>
+                <button type="button" class="btn-compare-sm" onclick="compareWithUser(4)">
+                  <i class="fas fa-arrows-left-right"></i> Compare
+                </button>
+              </td>
+            </tr>
+
+            <!-- Rank 6 -->
+            <tr>
+              <td><span class="rank-badge">#6</span></td>
+              <td>
+                <div class="table-user-info">
+                  <span class="user-avatar">⚡</span>
+                  <div>
+                    <div class="user-name-title">Arjun Mehta</div>
+                    <div class="user-sub-role">QA Automation Lead</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="streak-flame"><i class="fas fa-fire"></i> 10 Days</span></td>
+              <td>20 Workouts</td>
+              <td>
+                <div class="score-progress-box">
+                  <span style="font-weight: 700; color: var(--accent-green);">84%</span>
+                  <div class="mini-score-bar">
+                    <div class="mini-score-fill" style="width: 84%;"></div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="diet-pill">🥚 Eggitarian</span></td>
+              <td>
+                <button type="button" class="btn-compare-sm" onclick="compareWithUser(5)">
+                  <i class="fas fa-arrows-left-right"></i> Compare
+                </button>
+              </td>
+            </tr>
+
+            <!-- Rank 7 -->
+            <tr>
+              <td><span class="rank-badge">#7</span></td>
+              <td>
+                <div class="table-user-info">
+                  <span class="user-avatar">📱</span>
+                  <div>
+                    <div class="user-name-title">Neha Gupta</div>
+                    <div class="user-sub-role">Product Manager</div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="streak-flame"><i class="fas fa-fire"></i> 8 Days</span></td>
+              <td>16 Workouts</td>
+              <td>
+                <div class="score-progress-box">
+                  <span style="font-weight: 700; color: var(--accent-green);">82%</span>
+                  <div class="mini-score-bar">
+                    <div class="mini-score-fill" style="width: 82%;"></div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="diet-pill">🍗 Non-Veg + Veg</span></td>
+              <td>
+                <button type="button" class="btn-compare-sm" onclick="compareWithUser(6)">
+                  <i class="fas fa-arrows-left-right"></i> Compare
+                </button>
+              </td>
+            </tr>
           </tbody>
         </table>
       </div>
