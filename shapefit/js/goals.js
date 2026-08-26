@@ -245,20 +245,62 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function getLocalAIExercises(goal, time, desk) {
-    const defaultList = [
-      {'name': 'Bodyweight Push-ups / Desk Press', 'category': 'Upper Body', 'sets': 3, 'reps': '12-15 reps', 'icon': 'fa-dumbbell', 'reason': 'Builds chest & shoulder stability for coding posture.'},
-      {'name': 'Desk Mountain Climbers', 'category': 'Cardio & Core', 'sets': 3, 'reps': '45 secs', 'icon': 'fa-running', 'reason': 'High calorie burn without joint stress after sitting.'},
-      {'name': 'Plank to Scapular Pulls', 'category': 'Core & Posture', 'sets': 3, 'reps': '60 secs', 'icon': 'fa-shield-alt', 'reason': 'Strengthens core and reverses slouching.'},
-      {'name': 'Glute Bridges (Chair/Floor)', 'category': 'Lower Body', 'sets': 3, 'reps': '15 reps', 'icon': 'fa-bolt', 'reason': 'Re-activates dormant glutes from sitting.'}
-    ];
+    const goalDatabase = {
+      'lean_athletic': {
+        title: 'Lean & Athletic (Desk-Worker Fit)',
+        insight: `Optimized for your ${desk} hours of desk sitting to burn belly fat and build lean muscle tone.`,
+        exercises: [
+          {'name': 'Chair Squats & Hold', 'category': 'Lower Body & Glutes', 'sets': 3, 'reps': '15 reps (3s hold)', 'icon': 'fa-chair', 'reason': 'Activates dormant glutes and leg muscles after long sitting.'},
+          {'name': 'Desk Incline Push-ups', 'category': 'Upper Body & Chest', 'sets': 3, 'reps': '12-15 reps', 'icon': 'fa-dumbbell', 'reason': 'Builds chest strength without heavy wrist strain at a keyboard.'},
+          {'name': 'Plank Hold with Scapular Squeezes', 'category': 'Core & Upper Back', 'sets': 3, 'reps': '45 secs hold', 'icon': 'fa-shield-alt', 'reason': 'Strengthens abdominal wall and pulls shoulders back.'},
+          {'name': 'Desk Mountain Climbers', 'category': 'Cardio & Core', 'sets': 3, 'reps': '40 secs', 'icon': 'fa-running', 'reason': 'High metabolic calorie burn between meetings.'},
+          {'name': 'Glute Bridges (Floor/Chair)', 'category': 'Hip Flexors & Core', 'sets': 3, 'reps': '15 reps', 'icon': 'fa-bolt', 'reason': 'Re-engages hamstrings and stabilizes lumbar spine.'}
+        ]
+      },
+      'muscle_gain': {
+        title: 'Muscle & Posture Reset',
+        insight: `Targets rhomboids, shoulders, and chest to counteract 8+ hours of keyboard slouching.`,
+        exercises: [
+          {'name': 'Resistance Band Rows / Backpack Pulls', 'category': 'Rhomboids & Upper Back', 'sets': 4, 'reps': '12-15 reps', 'icon': 'fa-dumbbell', 'reason': 'Retracts shoulder blades to eliminate keyboard slouch.'},
+          {'name': 'Overhead Chair Press', 'category': 'Shoulders & Deltoids', 'sets': 4, 'reps': '10-12 reps', 'icon': 'fa-arrow-up', 'reason': 'Builds strong shoulders and corrects upper-body posture.'},
+          {'name': 'Scapular Wall Slides', 'category': 'Upper Back & Traps', 'sets': 3, 'reps': '15 slow slides', 'icon': 'fa-male', 'reason': 'Decompresses thoracic spine and opens tight chest muscles.'},
+          {'name': 'Bulgarian Chair Split Squats', 'category': 'Quads & Glutes', 'sets': 3, 'reps': '10 reps/leg', 'icon': 'fa-bolt', 'reason': 'Single-leg strength builder that stretches tight hip flexors.'},
+          {'name': 'Doorframe Chest Opener', 'category': 'Pectorals & Neck', 'sets': 3, 'reps': '45 secs hold', 'icon': 'fa-spa', 'reason': 'Stretches tight pec muscles compressed while typing.'}
+        ]
+      },
+      'endurance_mobility': {
+        title: 'Endurance & Cervical Mobility',
+        insight: `Focuses on cervical neck relief, spinal rotations, and hip flexor stretches for long desk shifts.`,
+        exercises: [
+          {'name': 'Cervical Neck Tilts & Rotations', 'category': 'Cervical Spine', 'sets': 3, 'reps': '10 slow holds', 'icon': 'fa-spa', 'reason': 'Relieves screen-induced neck strain and tension headaches.'},
+          {'name': 'Thoracic Spine Windmills', 'category': 'Mid-Back Mobility', 'sets': 3, 'reps': '10 reps/side', 'icon': 'fa-sync-alt', 'reason': 'Unlocks thoracic stiffness caused by long coding sprints.'},
+          {'name': 'Seated Torso Twists', 'category': 'Obliques & Lower Back', 'sets': 3, 'reps': '15 reps', 'icon': 'fa-child', 'reason': 'Decompresses lumbar vertebrae right at your desk.'},
+          {'name': 'Hip Flexor Lunge Stretch', 'category': 'Hips & Pelvis', 'sets': 3, 'reps': '45 secs/side', 'icon': 'fa-walking', 'reason': 'Lengthens tight hip flexors shortened by sitting.'},
+          {'name': 'Cat-Cow Spine Reset', 'category': 'Spinal Column', 'sets': 3, 'reps': '12 deep breaths', 'icon': 'fa-heartbeat', 'reason': 'Restores natural spinal curvature and relieves lower back tightness.'}
+        ]
+      },
+      'weight_loss': {
+        title: 'Weight Loss & Metabolic HIIT',
+        insight: `High metabolic output routines designed to burn maximum calories in short 15-30 min windows.`,
+        exercises: [
+          {'name': 'High-Knee Desk Burpees', 'category': 'Full Body HIIT', 'sets': 4, 'reps': '45 secs', 'icon': 'fa-fire-alt', 'reason': 'Maximal metabolic rate spike and fat loss.'},
+          {'name': 'Chair Air Squat Jumps', 'category': 'Lower Body & Cardio', 'sets': 4, 'reps': '20 reps', 'icon': 'fa-bolt', 'reason': 'High calorie burning plyometric movement.'},
+          {'name': 'Bicycle Core Crunches', 'category': 'Abs & Obliques', 'sets': 3, 'reps': '20 reps', 'icon': 'fa-check', 'reason': 'Shreds abdominal fat while engaging core stabilizers.'},
+          {'name': 'Speed Mountain Climbers', 'category': 'Cardio Burst', 'sets': 4, 'reps': '45 secs', 'icon': 'fa-running', 'reason': 'Elevates heart rate quickly between work tasks.'},
+          {'name': 'Jumping Jacks & Shadow Boxing', 'category': 'Aerobic Cardio', 'sets': 4, 'reps': '60 secs', 'icon': 'fa-heartbeat', 'reason': 'Boosts blood circulation and calorie expenditure.'}
+        ]
+      }
+    };
+
+    const selected = goalDatabase[goal] || goalDatabase['lean_athletic'];
 
     return {
-      exercises: defaultList,
+      exercises: selected.exercises,
       ai_summary: {
-        goal_title: goal.replace('_', ' ').toUpperCase(),
+        goal_title: selected.title,
         daily_duration: `${time} minutes`,
         recommended_frequency: '4-5 Days / Week',
-        ai_insight: `Customized routine to balance your ${desk} hours of desk sitting and hit your ${goal.replace('_', ' ')} target.`
+        ai_insight: selected.insight
       }
     };
   }
