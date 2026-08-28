@@ -16,9 +16,11 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // State: List of exercises currently being edited
-  let editableExercises = userGoals.recommendedExercises.length > 0 ? 
+  // State: List of exercises currently being edited
+  const currentGoalKey = userGoals.physiqueGoal || 'lean_athletic';
+  let editableExercises = userGoals.recommendedExercises && userGoals.recommendedExercises.length >= 4 ? 
     JSON.parse(JSON.stringify(userGoals.recommendedExercises)) : 
-    getDefaultExercises();
+    getDefaultExercises(currentGoalKey);
 
   // DOM Elements
   const userSummaryText = document.getElementById('userSummaryText');
@@ -32,16 +34,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnResetPlan = document.getElementById('btnResetPlan');
   const toastMsg = document.getElementById('toastMsg');
 
-  // Exercise Library for Quick Adding / Replacing
+  // Exercise Library (8 Additional Desk-Friendly Exercises)
   const exerciseLibrary = [
-    { name: 'Chair Squats & Hold', category: 'Lower Body', sets: 3, reps: '15 reps', durationMins: 5, icon: 'fa-walking', reason: 'Activates leg muscles without leaving your desk.' },
-    { name: 'Desk Incline Push-ups', category: 'Upper Body', sets: 3, reps: '12 reps', durationMins: 5, icon: 'fa-dumbbell', reason: 'Upper chest & triceps activation.' },
-    { name: 'Plank Hold (Elbows)', category: 'Abs & Core', sets: 3, reps: '45 secs', durationMins: 4, icon: 'fa-shield-alt', 'reason': 'Deep abdominal wall strengthening.' },
-    { name: 'Cervical Neck Stretch', category: 'Neck & Posture', sets: 2, reps: '10 slow holds', durationMins: 3, icon: 'fa-spa', reason: 'Relieves forward-head posture from coding.' },
-    { name: 'Thoracic Spine Windmills', category: 'Spine Mobility', sets: 3, reps: '10 reps/side', durationMins: 4, icon: 'fa-sync-alt', reason: 'Unlocks mid-back stiffness after long meetings.' },
-    { name: 'Jumping Jacks / Cardio Burst', category: 'Cardio HIIT', sets: 4, reps: '45 secs', durationMins: 5, icon: 'fa-fire', reason: 'Quick metabolic spike to burn calories.' },
-    { name: 'Seated Torso Twists', category: 'Desk Mobility', sets: 2, reps: '15 reps', durationMins: 3, icon: 'fa-child', reason: 'Spine rotation for mid-day desk refresh.' },
-    { name: 'Glute Bridges (Floor/Chair)', category: 'Glutes & Core', sets: 3, reps: '15 reps', durationMins: 5, icon: 'fa-bolt', reason: 'Awakens inactive glutes from sitting.' }
+    { name: 'Seated Leg Extensions & Twists', category: 'Desk Mobility', sets: 3, reps: '12 reps', durationMins: 4, icon: 'fa-chair', reason: 'Active leg circulation during code compilation.' },
+    { name: 'Superman Back Extensions', category: 'Postural Spine', sets: 3, reps: '12 reps', durationMins: 5, icon: 'fa-user-ninja', reason: 'Strengthens lower back against chair slouching.' },
+    { name: 'Wrist & Forearm Extension Stretches', category: 'Ergonomics', sets: 2, reps: '30 secs', durationMins: 3, icon: 'fa-hand-paper', reason: 'Prevents carpal tunnel strain from typing.' },
+    { name: 'Desk Push-up to Cobra Stretch', category: 'Chest & Core', sets: 3, reps: '10 reps', durationMins: 4, icon: 'fa-shield-alt', reason: 'Combines chest strength with abdominal extension.' },
+    { name: 'Standing Calf Raises', category: 'Lower Body', sets: 3, reps: '20 reps', durationMins: 3, icon: 'fa-walking', reason: 'Promotes venous return and leg circulation.' },
+    { name: 'Isometric Wall Sit & Hold', category: 'Leg Endurance', sets: 3, reps: '45 secs', durationMins: 5, icon: 'fa-stopwatch', reason: 'Builds quad stamina while taking a quick audio call.' },
+    { name: 'Seated Ankle Circles & Pumps', category: 'Circulation', sets: 2, reps: '20 reps', durationMins: 3, icon: 'fa-sync-alt', reason: 'Reduces lower leg swelling from long desk hours.' },
+    { name: 'Overhead Triceps & Lat Stretch', category: 'Upper Body Relief', sets: 2, reps: '30 secs/side', durationMins: 3, icon: 'fa-spa', reason: 'Relieves tight upper back and shoulder tightness.' }
   ];
 
   // Render Header Details
@@ -99,9 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
               </div>
             </div>
 
-            <button type="button" class="btn-delete-ex" onclick="removeExercise(${index})" title="Delete Exercise">
-              <i class="fas fa-trash-alt"></i>
-            </button>
+            <button type="button" class="btn-delete-ex" onclick="removeExercise(${index})" title="Remove Exercise">&times;</button>
           </div>
 
           <div class="edit-ex-controls">
@@ -188,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="lib-title">${libEx.name}</div>
             <div class="lib-desc">${libEx.category} • ${libEx.sets} sets (${libEx.durationMins}m)</div>
           </div>
-          <button type="button" class="btn-add-lib"><i class="fas fa-plus"></i></button>
+          <button type="button" class="btn-add-lib" title="Add to Routine"><i class="fas fa-plus"></i></button>
         </div>
       `;
     });
@@ -257,7 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Reset to AI Suggested Defaults
   if (btnResetPlan) {
     btnResetPlan.addEventListener('click', () => {
-      editableExercises = JSON.parse(JSON.stringify(userGoals.recommendedExercises.length > 0 ? userGoals.recommendedExercises : getDefaultExercises()));
+      editableExercises = JSON.parse(JSON.stringify(userGoals.recommendedExercises && userGoals.recommendedExercises.length >= 4 ? userGoals.recommendedExercises : getDefaultExercises(currentGoalKey)));
       renderEditableList();
       showToast('🔄 Reset to AI recommended plan');
     });
@@ -278,7 +278,7 @@ document.addEventListener('DOMContentLoaded', () => {
       showToast('✅ Custom workout plan saved successfully!');
 
       setTimeout(() => {
-        // Proceed to Page 4: Dynamic Missed Workout & Schedule Tracker
+        // Proceed to Dynamic Missed Workout Manager
         window.location.href = 'missed_workout.html';
       }, 1200);
     });
@@ -306,12 +306,39 @@ document.addEventListener('DOMContentLoaded', () => {
     }, 3000);
   }
 
-  function getDefaultExercises() {
-    return [
-      { name: 'Bodyweight Push-ups / Desk Press', category: 'Upper Body', sets: 3, reps: '12-15 reps', durationMins: 6, icon: 'fa-dumbbell', reason: 'Builds chest & shoulder stability.' },
-      { name: 'Desk Mountain Climbers', category: 'Cardio & Core', sets: 3, reps: '45 secs', durationMins: 5, icon: 'fa-running', reason: 'High calorie burn without joint stress.' },
-      { name: 'Plank Hold to Scapular Pulls', category: 'Core & Posture', sets: 3, reps: '60 secs', durationMins: 5, icon: 'fa-shield-alt', reason: 'Reverses forward slouch.' },
-      { name: 'Glute Bridges (Chair/Floor)', category: 'Lower Body', sets: 3, reps: '15 reps', durationMins: 5, icon: 'fa-bolt', reason: 'Awakens dormant glutes.' }
-    ];
+  function getDefaultExercises(goalKey) {
+    const goalDatabase = {
+      'lean_athletic': [
+        { name: 'Chair Squats & Hold', category: 'Lower Body & Glutes', sets: 3, reps: '15 reps (3s hold)', durationMins: 5, icon: 'fa-chair', reason: 'Activates dormant glutes and leg muscles.' },
+        { name: 'Desk Incline Push-ups', category: 'Upper Body & Chest', sets: 3, reps: '12-15 reps', durationMins: 5, icon: 'fa-dumbbell', reason: 'Builds chest strength without wrist strain.' },
+        { name: 'Plank Hold with Scapular Squeezes', category: 'Core & Upper Back', sets: 3, reps: '45 secs hold', durationMins: 5, icon: 'fa-shield-alt', reason: 'Strengthens abdominal wall & pulls shoulders back.' },
+        { name: 'Desk Mountain Climbers', category: 'Cardio & Core', sets: 3, reps: '40 secs', durationMins: 5, icon: 'fa-running', reason: 'High metabolic calorie burn between meetings.' },
+        { name: 'Glute Bridges (Floor/Chair)', category: 'Hip Flexors & Core', sets: 3, reps: '15 reps', durationMins: 5, icon: 'fa-bolt', reason: 'Re-engages hamstrings & stabilizes spine.' }
+      ],
+      'muscle_gain': [
+        { name: 'Resistance Band Rows / Backpack Pulls', category: 'Rhomboids & Upper Back', sets: 4, reps: '12-15 reps', durationMins: 6, icon: 'fa-dumbbell', reason: 'Retracts shoulder blades to eliminate keyboard slouch.' },
+        { name: 'Overhead Chair Press', category: 'Shoulders & Deltoids', sets: 4, reps: '10-12 reps', durationMins: 5, icon: 'fa-arrow-up', reason: 'Builds strong shoulders & corrects upper-body posture.' },
+        { name: 'Scapular Wall Slides', category: 'Upper Back & Traps', sets: 3, reps: '15 slow slides', durationMins: 4, icon: 'fa-male', reason: 'Decompresses thoracic spine.' },
+        { name: 'Bulgarian Chair Split Squats', category: 'Quads & Glutes', sets: 3, reps: '10 reps/leg', durationMins: 5, icon: 'fa-bolt', reason: 'Single-leg strength builder.' },
+        { name: 'Doorframe Chest Opener', category: 'Pectorals & Neck', sets: 3, reps: '45 secs hold', durationMins: 4, icon: 'fa-spa', reason: 'Stretches tight pec muscles.' }
+      ],
+      'endurance_mobility': [
+        { name: 'Cervical Neck Tilts & Rotations', category: 'Cervical Spine', sets: 3, reps: '10 slow holds', durationMins: 4, icon: 'fa-spa', reason: 'Relieves screen-induced neck strain.' },
+        { name: 'Thoracic Spine Windmills', category: 'Mid-Back Mobility', sets: 3, reps: '10 reps/side', durationMins: 5, icon: 'fa-sync-alt', reason: 'Unlocks thoracic stiffness.' },
+        { name: 'Seated Torso Twists', category: 'Obliques & Lower Back', sets: 3, reps: '15 reps', durationMins: 4, icon: 'fa-child', reason: 'Decompresses lumbar vertebrae.' },
+        { name: 'Hip Flexor Lunge Stretch', category: 'Hips & Pelvis', sets: 3, reps: '45 secs/side', durationMins: 5, icon: 'fa-walking', reason: 'Lengthens tight hip flexors.' },
+        { name: 'Cat-Cow Spine Reset', category: 'Spinal Column', sets: 3, reps: '12 deep breaths', durationMins: 4, icon: 'fa-heartbeat', reason: 'Restores natural spinal curvature.' }
+      ],
+      'weight_loss': [
+        { name: 'High-Knee Desk Burpees', category: 'Full Body HIIT', sets: 4, reps: '45 secs', durationMins: 6, icon: 'fa-fire-alt', reason: 'Maximal metabolic rate spike.' },
+        { name: 'Chair Air Squat Jumps', category: 'Lower Body & Cardio', sets: 4, reps: '20 reps', durationMins: 5, icon: 'fa-bolt', reason: 'High calorie burning plyometric movement.' },
+        { name: 'Bicycle Core Crunches', category: 'Abs & Obliques', sets: 3, reps: '20 reps', durationMins: 4, icon: 'fa-check', reason: 'Shreds abdominal fat.' },
+        { name: 'Speed Mountain Climbers', category: 'Cardio Burst', sets: 4, reps: '45 secs', durationMins: 5, icon: 'fa-running', reason: 'Elevates heart rate quickly.' },
+        { name: 'Jumping Jacks & Shadow Boxing', category: 'Aerobic Cardio', sets: 4, reps: '60 secs', durationMins: 5, icon: 'fa-heartbeat', reason: 'Boosts blood circulation & calorie burn.' }
+      ]
+    };
+
+    return goalDatabase[goalKey] || goalDatabase['lean_athletic'];
   }
+
 });
