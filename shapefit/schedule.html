@@ -81,7 +81,190 @@
 
         <!-- Editable Exercises Container -->
         <div id="exerciseListContainer">
-          <!-- Dynamically populated via schedule.js -->
+          <!-- Exercise 1 -->
+          <div class="edit-ex-card" data-index="0">
+            <div class="edit-ex-top">
+              <div class="edit-ex-drag-handle"><i class="fas fa-grip-vertical"></i> #1</div>
+              <div class="edit-ex-main">
+                <input type="text" class="input-field ex-name-input" value="Chair Squats & Hold" onchange="updateExerciseField(0, 'name', this.value)" placeholder="Exercise Name">
+                <div class="edit-ex-meta">
+                  <span class="ex-cat-badge"><i class="fas fa-tag"></i> Lower Body & Glutes</span>
+                  <span class="ex-reason-pill"><i class="fas fa-lightbulb"></i> Activates dormant glutes and leg muscles.</span>
+                </div>
+              </div>
+              <button type="button" class="btn-delete-ex" onclick="removeExercise(0)" title="Remove Exercise">&times;</button>
+            </div>
+            <div class="edit-ex-controls">
+              <div class="edit-control-group">
+                <label class="control-label">Sets</label>
+                <div class="counter-box">
+                  <button type="button" class="counter-btn" onclick="changeSets(0, -1)">-</button>
+                  <span class="counter-val">3</span>
+                  <button type="button" class="counter-btn" onclick="changeSets(0, 1)">+</button>
+                </div>
+              </div>
+              <div class="edit-control-group">
+                <label class="control-label">Reps / Target</label>
+                <input type="text" class="input-field sm-input" value="15 reps (3s hold)" onchange="updateExerciseField(0, 'reps', this.value)">
+              </div>
+              <div class="edit-control-group">
+                <label class="control-label">Allocated Time</label>
+                <div class="counter-box">
+                  <button type="button" class="counter-btn" onclick="changeDuration(0, -1)">-</button>
+                  <span class="counter-val">5m</span>
+                  <button type="button" class="counter-btn" onclick="changeDuration(0, 1)">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exercise 2 -->
+          <div class="edit-ex-card" data-index="1">
+            <div class="edit-ex-top">
+              <div class="edit-ex-drag-handle"><i class="fas fa-grip-vertical"></i> #2</div>
+              <div class="edit-ex-main">
+                <input type="text" class="input-field ex-name-input" value="Desk Incline Push-ups" onchange="updateExerciseField(1, 'name', this.value)" placeholder="Exercise Name">
+                <div class="edit-ex-meta">
+                  <span class="ex-cat-badge"><i class="fas fa-tag"></i> Upper Body & Chest</span>
+                  <span class="ex-reason-pill"><i class="fas fa-lightbulb"></i> Builds chest strength without wrist strain.</span>
+                </div>
+              </div>
+              <button type="button" class="btn-delete-ex" onclick="removeExercise(1)" title="Remove Exercise">&times;</button>
+            </div>
+            <div class="edit-ex-controls">
+              <div class="edit-control-group">
+                <label class="control-label">Sets</label>
+                <div class="counter-box">
+                  <button type="button" class="counter-btn" onclick="changeSets(1, -1)">-</button>
+                  <span class="counter-val">3</span>
+                  <button type="button" class="counter-btn" onclick="changeSets(1, 1)">+</button>
+                </div>
+              </div>
+              <div class="edit-control-group">
+                <label class="control-label">Reps / Target</label>
+                <input type="text" class="input-field sm-input" value="12-15 reps" onchange="updateExerciseField(1, 'reps', this.value)">
+              </div>
+              <div class="edit-control-group">
+                <label class="control-label">Allocated Time</label>
+                <div class="counter-box">
+                  <button type="button" class="counter-btn" onclick="changeDuration(1, -1)">-</button>
+                  <span class="counter-val">5m</span>
+                  <button type="button" class="counter-btn" onclick="changeDuration(1, 1)">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exercise 3 -->
+          <div class="edit-ex-card" data-index="2">
+            <div class="edit-ex-top">
+              <div class="edit-ex-drag-handle"><i class="fas fa-grip-vertical"></i> #3</div>
+              <div class="edit-ex-main">
+                <input type="text" class="input-field ex-name-input" value="Plank Hold with Scapular Squeezes" onchange="updateExerciseField(2, 'name', this.value)" placeholder="Exercise Name">
+                <div class="edit-ex-meta">
+                  <span class="ex-cat-badge"><i class="fas fa-tag"></i> Core & Upper Back</span>
+                  <span class="ex-reason-pill"><i class="fas fa-lightbulb"></i> Strengthens abdominal wall & pulls shoulders back.</span>
+                </div>
+              </div>
+              <button type="button" class="btn-delete-ex" onclick="removeExercise(2)" title="Remove Exercise">&times;</button>
+            </div>
+            <div class="edit-ex-controls">
+              <div class="edit-control-group">
+                <label class="control-label">Sets</label>
+                <div class="counter-box">
+                  <button type="button" class="counter-btn" onclick="changeSets(2, -1)">-</button>
+                  <span class="counter-val">3</span>
+                  <button type="button" class="counter-btn" onclick="changeSets(2, 1)">+</button>
+                </div>
+              </div>
+              <div class="edit-control-group">
+                <label class="control-label">Reps / Target</label>
+                <input type="text" class="input-field sm-input" value="45 secs hold" onchange="updateExerciseField(2, 'reps', this.value)">
+              </div>
+              <div class="edit-control-group">
+                <label class="control-label">Allocated Time</label>
+                <div class="counter-box">
+                  <button type="button" class="counter-btn" onclick="changeDuration(2, -1)">-</button>
+                  <span class="counter-val">5m</span>
+                  <button type="button" class="counter-btn" onclick="changeDuration(2, 1)">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exercise 4 -->
+          <div class="edit-ex-card" data-index="3">
+            <div class="edit-ex-top">
+              <div class="edit-ex-drag-handle"><i class="fas fa-grip-vertical"></i> #4</div>
+              <div class="edit-ex-main">
+                <input type="text" class="input-field ex-name-input" value="Desk Mountain Climbers" onchange="updateExerciseField(3, 'name', this.value)" placeholder="Exercise Name">
+                <div class="edit-ex-meta">
+                  <span class="ex-cat-badge"><i class="fas fa-tag"></i> Cardio & Core</span>
+                  <span class="ex-reason-pill"><i class="fas fa-lightbulb"></i> High metabolic calorie burn between meetings.</span>
+                </div>
+              </div>
+              <button type="button" class="btn-delete-ex" onclick="removeExercise(3)" title="Remove Exercise">&times;</button>
+            </div>
+            <div class="edit-ex-controls">
+              <div class="edit-control-group">
+                <label class="control-label">Sets</label>
+                <div class="counter-box">
+                  <button type="button" class="counter-btn" onclick="changeSets(3, -1)">-</button>
+                  <span class="counter-val">3</span>
+                  <button type="button" class="counter-btn" onclick="changeSets(3, 1)">+</button>
+                </div>
+              </div>
+              <div class="edit-control-group">
+                <label class="control-label">Reps / Target</label>
+                <input type="text" class="input-field sm-input" value="40 secs" onchange="updateExerciseField(3, 'reps', this.value)">
+              </div>
+              <div class="edit-control-group">
+                <label class="control-label">Allocated Time</label>
+                <div class="counter-box">
+                  <button type="button" class="counter-btn" onclick="changeDuration(3, -1)">-</button>
+                  <span class="counter-val">5m</span>
+                  <button type="button" class="counter-btn" onclick="changeDuration(3, 1)">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exercise 5 -->
+          <div class="edit-ex-card" data-index="4">
+            <div class="edit-ex-top">
+              <div class="edit-ex-drag-handle"><i class="fas fa-grip-vertical"></i> #5</div>
+              <div class="edit-ex-main">
+                <input type="text" class="input-field ex-name-input" value="Glute Bridges (Floor/Chair)" onchange="updateExerciseField(4, 'name', this.value)" placeholder="Exercise Name">
+                <div class="edit-ex-meta">
+                  <span class="ex-cat-badge"><i class="fas fa-tag"></i> Hip Flexors & Core</span>
+                  <span class="ex-reason-pill"><i class="fas fa-lightbulb"></i> Re-engages hamstrings & stabilizes spine.</span>
+                </div>
+              </div>
+              <button type="button" class="btn-delete-ex" onclick="removeExercise(4)" title="Remove Exercise">&times;</button>
+            </div>
+            <div class="edit-ex-controls">
+              <div class="edit-control-group">
+                <label class="control-label">Sets</label>
+                <div class="counter-box">
+                  <button type="button" class="counter-btn" onclick="changeSets(4, -1)">-</button>
+                  <span class="counter-val">3</span>
+                  <button type="button" class="counter-btn" onclick="changeSets(4, 1)">+</button>
+                </div>
+              </div>
+              <div class="edit-control-group">
+                <label class="control-label">Reps / Target</label>
+                <input type="text" class="input-field sm-input" value="15 reps" onchange="updateExerciseField(4, 'reps', this.value)">
+              </div>
+              <div class="edit-control-group">
+                <label class="control-label">Allocated Time</label>
+                <div class="counter-box">
+                  <button type="button" class="counter-btn" onclick="changeDuration(4, -1)">-</button>
+                  <span class="counter-val">5m</span>
+                  <button type="button" class="counter-btn" onclick="changeDuration(4, 1)">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- Add Custom Exercise Button -->
@@ -114,7 +297,85 @@
         </p>
 
         <div id="libraryContainer">
-          <!-- Dynamically populated via schedule.js -->
+          <!-- Library Item 1 -->
+          <div class="library-item" onclick="addFromLibrary(0)">
+            <div class="lib-icon"><i class="fas fa-chair"></i></div>
+            <div class="lib-info">
+              <div class="lib-title">Seated Leg Extensions & Twists</div>
+              <div class="lib-desc">Desk Mobility • 3 sets (4m)</div>
+            </div>
+            <button type="button" class="btn-add-lib" title="Add to Routine"><i class="fas fa-plus"></i></button>
+          </div>
+
+          <!-- Library Item 2 -->
+          <div class="library-item" onclick="addFromLibrary(1)">
+            <div class="lib-icon"><i class="fas fa-user-ninja"></i></div>
+            <div class="lib-info">
+              <div class="lib-title">Superman Back Extensions</div>
+              <div class="lib-desc">Postural Spine • 3 sets (5m)</div>
+            </div>
+            <button type="button" class="btn-add-lib" title="Add to Routine"><i class="fas fa-plus"></i></button>
+          </div>
+
+          <!-- Library Item 3 -->
+          <div class="library-item" onclick="addFromLibrary(2)">
+            <div class="lib-icon"><i class="fas fa-hand-paper"></i></div>
+            <div class="lib-info">
+              <div class="lib-title">Wrist & Forearm Extension Stretches</div>
+              <div class="lib-desc">Ergonomics • 2 sets (3m)</div>
+            </div>
+            <button type="button" class="btn-add-lib" title="Add to Routine"><i class="fas fa-plus"></i></button>
+          </div>
+
+          <!-- Library Item 4 -->
+          <div class="library-item" onclick="addFromLibrary(3)">
+            <div class="lib-icon"><i class="fas fa-shield-alt"></i></div>
+            <div class="lib-info">
+              <div class="lib-title">Desk Push-up to Cobra Stretch</div>
+              <div class="lib-desc">Chest & Core • 3 sets (4m)</div>
+            </div>
+            <button type="button" class="btn-add-lib" title="Add to Routine"><i class="fas fa-plus"></i></button>
+          </div>
+
+          <!-- Library Item 5 -->
+          <div class="library-item" onclick="addFromLibrary(4)">
+            <div class="lib-icon"><i class="fas fa-walking"></i></div>
+            <div class="lib-info">
+              <div class="lib-title">Standing Calf Raises</div>
+              <div class="lib-desc">Lower Body • 3 sets (3m)</div>
+            </div>
+            <button type="button" class="btn-add-lib" title="Add to Routine"><i class="fas fa-plus"></i></button>
+          </div>
+
+          <!-- Library Item 6 -->
+          <div class="library-item" onclick="addFromLibrary(5)">
+            <div class="lib-icon"><i class="fas fa-stopwatch"></i></div>
+            <div class="lib-info">
+              <div class="lib-title">Isometric Wall Sit & Hold</div>
+              <div class="lib-desc">Leg Endurance • 3 sets (5m)</div>
+            </div>
+            <button type="button" class="btn-add-lib" title="Add to Routine"><i class="fas fa-plus"></i></button>
+          </div>
+
+          <!-- Library Item 7 -->
+          <div class="library-item" onclick="addFromLibrary(6)">
+            <div class="lib-icon"><i class="fas fa-sync-alt"></i></div>
+            <div class="lib-info">
+              <div class="lib-title">Seated Ankle Circles & Pumps</div>
+              <div class="lib-desc">Circulation • 2 sets (3m)</div>
+            </div>
+            <button type="button" class="btn-add-lib" title="Add to Routine"><i class="fas fa-plus"></i></button>
+          </div>
+
+          <!-- Library Item 8 -->
+          <div class="library-item" onclick="addFromLibrary(7)">
+            <div class="lib-icon"><i class="fas fa-spa"></i></div>
+            <div class="lib-info">
+              <div class="lib-title">Overhead Triceps & Lat Stretch</div>
+              <div class="lib-desc">Upper Body Relief • 2 sets (3m)</div>
+            </div>
+            <button type="button" class="btn-add-lib" title="Add to Routine"><i class="fas fa-plus"></i></button>
+          </div>
         </div>
       </aside>
 
