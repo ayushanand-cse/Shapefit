@@ -83,15 +83,18 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Buttons visibility
+    // Buttons visibility & text
     if (currentStep === 1) {
-      btnPrev.style.visibility = 'hidden';
-      btnNext.innerHTML = 'Next: Diet & Work Routine <i class="fas fa-arrow-right"></i>';
+      btnPrev.style.visibility = 'visible';
+      btnPrev.innerHTML = '<i class="fas fa-arrow-left"></i> Back to Dashboard';
+      btnNext.innerHTML = 'Next: Diet Choice <i class="fas fa-arrow-right"></i>';
     } else if (currentStep === 2) {
       btnPrev.style.visibility = 'visible';
-      btnNext.innerHTML = 'Next: Work Schedule <i class="fas fa-arrow-right"></i>';
+      btnPrev.innerHTML = '<i class="fas fa-arrow-left"></i> Back';
+      btnNext.innerHTML = 'Next: Desk Routine <i class="fas fa-arrow-right"></i>';
     } else {
       btnPrev.style.visibility = 'visible';
+      btnPrev.innerHTML = '<i class="fas fa-arrow-left"></i> Back';
       btnNext.innerHTML = 'Complete Login & Create Plan <i class="fas fa-check-circle"></i>';
     }
   }
@@ -113,12 +116,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Previous Button Click
+  // Previous / Back Button Click
   if (btnPrev) {
     btnPrev.addEventListener('click', (e) => {
       e.preventDefault();
       if (currentStep > 1) {
         updateStepView(currentStep - 1);
+      } else {
+        window.location.href = 'dashboard.html';
       }
     });
   }
