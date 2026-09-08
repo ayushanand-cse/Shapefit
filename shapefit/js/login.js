@@ -128,13 +128,40 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Real-time input listeners to clear inline error styling
+  const step1Inputs = ['userName', 'userEmail', 'itRole', 'workShift'];
+  step1Inputs.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) {
+      const clearErr = () => {
+        el.style.borderColor = '';
+        el.style.boxShadow = '';
+      };
+      el.addEventListener('input', clearErr);
+      el.addEventListener('change', clearErr);
+    }
+  });
+
   // Demo User Quick Fill
   if (btnDemo) {
     btnDemo.addEventListener('click', () => {
-      document.getElementById('userName').value = 'Rahul Sharma';
-      document.getElementById('userEmail').value = 'rahul.sharma@techcorp.com';
-      document.getElementById('itRole').value = 'Software Engineer (Frontend/Fullstack)';
-      document.getElementById('workShift').value = 'General Shift (9 AM - 6 PM)';
+      const nameInput = document.getElementById('userName');
+      const emailInput = document.getElementById('userEmail');
+      const roleSelect = document.getElementById('itRole');
+      const shiftSelect = document.getElementById('workShift');
+
+      nameInput.value = 'Rahul Sharma';
+      emailInput.value = 'rahul.sharma@techcorp.com';
+      roleSelect.value = 'Software Engineer (Frontend/Fullstack)';
+      shiftSelect.value = 'General Shift (9 AM - 6 PM)';
+
+      // Clear any previous error styling
+      [nameInput, emailInput, roleSelect, shiftSelect].forEach(el => {
+        if (el) {
+          el.style.borderColor = '';
+          el.style.boxShadow = '';
+        }
+      });
       
       const routineDesc = document.getElementById('routineDescription');
       if (routineDesc) {
@@ -159,13 +186,71 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Basic step validation
+  // Step 1 Validation
   function validateStep(step) {
     if (step === 1) {
-      const name = document.getElementById('userName').value.trim();
-      const email = document.getElementById('userEmail').value.trim();
-      if (!name || !email) {
-        showToast('⚠️ Please fill in your name and work email to proceed.', true);
+      const nameInput = document.getElementById('userName');
+      const emailInput = document.getElementById('userEmail');
+      const roleSelect = document.getElementById('itRole');
+      const shiftSelect = document.getElementById('workShift');
+
+      const nameVal = nameInput ? nameInput.value.trim() : '';
+      const emailVal = emailInput ? emailInput.value.trim() : '';
+      const roleVal = roleSelect ? roleSelect.value.trim() : '';
+      const shiftVal = shiftSelect ? shiftSelect.value.trim() : '';
+
+      let isValid = true;
+
+      // Validate Full Name
+      if (!nameVal) {
+        if (nameInput) {
+          nameInput.style.borderColor = '#ff5252';
+          nameInput.style.boxShadow = '0 0 10px rgba(255, 82, 82, 0.3)';
+        }
+        isValid = false;
+      } else if (nameInput) {
+        nameInput.style.borderColor = '';
+        nameInput.style.boxShadow = '';
+      }
+
+      // Validate Work Email
+      if (!emailVal) {
+        if (emailInput) {
+          emailInput.style.borderColor = '#ff5252';
+          emailInput.style.boxShadow = '0 0 10px rgba(255, 82, 82, 0.3)';
+        }
+        isValid = false;
+      } else if (emailInput) {
+        emailInput.style.borderColor = '';
+        emailInput.style.boxShadow = '';
+      }
+
+      // Validate IT Role
+      if (!roleVal) {
+        if (roleSelect) {
+          roleSelect.style.borderColor = '#ff5252';
+          roleSelect.style.boxShadow = '0 0 10px rgba(255, 82, 82, 0.3)';
+        }
+        isValid = false;
+      } else if (roleSelect) {
+        roleSelect.style.borderColor = '';
+        roleSelect.style.boxShadow = '';
+      }
+
+      // Validate Work Shift
+      if (!shiftVal) {
+        if (shiftSelect) {
+          shiftSelect.style.borderColor = '#ff5252';
+          shiftSelect.style.boxShadow = '0 0 10px rgba(255, 82, 82, 0.3)';
+        }
+        isValid = false;
+      } else if (shiftSelect) {
+        shiftSelect.style.borderColor = '';
+        shiftSelect.style.boxShadow = '';
+      }
+
+      if (!isValid) {
+        showToast('⚠️ Please fill in all required Step 1 fields (Name, Email, Role, and Shift) to proceed.', true);
         return false;
       }
     }
