@@ -1763,3 +1763,552 @@ select.input-field option {
   color: #ff9100;
   border: 1px solid rgba(255, 145, 0, 0.3);
 }
+
+/* ==========================================================================
+   Comprehensive Mobile & Tablet Responsiveness (Phones: 320px-480px, Tablets: <= 768px)
+   ========================================================================== */
+
+/* Universal Box-Sizing & Global Overflow Prevention */
+html, body {
+  box-sizing: border-box !important;
+  overflow-x: hidden !important;
+  max-width: 100vw !important;
+  width: 100% !important;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit !important;
+}
+
+img, svg, video, canvas, audio, iframe, embed, object {
+  max-width: 100% !important;
+  height: auto;
+}
+
+/* ==========================================================================
+   TABLET RESPONSIVENESS: @media (max-width: 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* Navbar: Scrollable or wrap, no overflow */
+  .top-navbar {
+    padding: 0.8rem 1rem !important;
+    gap: 0.6rem !important;
+  }
+
+  .nav-brand {
+    font-size: 1.2rem !important;
+  }
+
+  .nav-links {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    padding-bottom: 4px !important;
+    gap: 0.8rem !important;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .nav-link {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    font-size: 0.84rem !important;
+    padding: 0.3rem 0.5rem !important;
+  }
+
+  .user-badge-nav {
+    font-size: 0.75rem !important;
+    padding: 0.25rem 0.6rem !important;
+  }
+
+  /* Page Container & Headings */
+  .page-container {
+    padding: 1.5rem 1rem !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .brand-header {
+    margin-bottom: 1.5rem !important;
+  }
+
+  .brand-header h1 {
+    font-size: 2rem !important;
+    line-height: 1.25 !important;
+  }
+
+  .brand-header p {
+    font-size: 0.9rem !important;
+    padding: 0 0.5rem !important;
+  }
+
+  .section-title {
+    font-size: 1.25rem !important;
+  }
+
+  .section-desc {
+    font-size: 0.85rem !important;
+  }
+
+  /* Cards & Glass Containers */
+  .auth-card,
+  .main-glass-card {
+    padding: 1.5rem 1.2rem !important;
+    border-radius: var(--radius-lg) !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+
+  /* Multi-Column Grids on Tablets */
+  .dashboard-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.2rem !important;
+  }
+
+  .quick-action-ribbon {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.8rem !important;
+  }
+
+  .diet-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .goal-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .focus-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .input-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .routine-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .exercise-list-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .editor-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .recalc-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .leaderboard-stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .compare-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .story-share-layout {
+    grid-template-columns: 1fr !important;
+    justify-items: center !important;
+  }
+
+  .social-share-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Inputs, Selects & Textareas (16px prevents iOS zoom) */
+  input,
+  select,
+  textarea,
+  .input-field {
+    font-size: 16px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Inline fixed widths override */
+  #remainingDays,
+  #roleFilterSelect,
+  select.input-field {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Buttons & Action Rows: Full Width & Vertically Stacked */
+  .button-row {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 0.8rem !important;
+    align-items: stretch !important;
+  }
+
+  .button-row > * {
+    width: 100% !important;
+  }
+
+  .button-row div {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 0.6rem !important;
+  }
+
+  .button-row .btn,
+  .button-row a.btn,
+  .button-row button.btn {
+    width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  /* Step Indicator */
+  .step-indicator {
+    margin-bottom: 1.8rem !important;
+  }
+
+  .step-item {
+    padding: 0 0.4rem !important;
+  }
+
+  /* Modals */
+  .modal-content {
+    width: 92% !important;
+    max-width: 100% !important;
+    padding: 1.5rem !important;
+    margin: 1.5rem auto !important;
+  }
+}
+
+/* ==========================================================================
+   PHONE RESPONSIVENESS: @media (max-width: 480px)
+   (Specifically targeting phones 320px - 480px)
+   ========================================================================== */
+@media (max-width: 480px) {
+  /* Navbar */
+  .top-navbar {
+    padding: 0.6rem 0.8rem !important;
+    gap: 0.4rem !important;
+  }
+
+  .nav-brand {
+    font-size: 1.1rem !important;
+    gap: 0.5rem !important;
+  }
+
+  /* Hide user badge on small mobile screens to keep navbar compact */
+  .user-badge-nav {
+    display: none !important;
+  }
+
+  .nav-links {
+    width: 100% !important;
+    gap: 0.6rem !important;
+    padding-bottom: 2px !important;
+  }
+
+  .nav-link {
+    font-size: 0.8rem !important;
+    padding: 0.25rem 0.4rem !important;
+  }
+
+  /* Page Container & Padding */
+  .page-container {
+    padding: 1rem 0.5rem !important;
+  }
+
+  .brand-header {
+    margin-bottom: 1.2rem !important;
+  }
+
+  .logo-badge {
+    font-size: 0.75rem !important;
+    padding: 0.3rem 0.8rem !important;
+  }
+
+  .brand-header h1 {
+    font-size: 1.55rem !important;
+    line-height: 1.2 !important;
+  }
+
+  .brand-header p {
+    font-size: 0.82rem !important;
+  }
+
+  /* Cards & Glass Containers */
+  .auth-card,
+  .main-glass-card {
+    padding: 1.2rem 0.8rem !important;
+    border-radius: var(--radius-md) !important;
+  }
+
+  .section-title {
+    font-size: 1.15rem !important;
+  }
+
+  .section-desc {
+    font-size: 0.82rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  /* ALL Multi-Column Grids become 1 column on phones */
+  .dashboard-grid,
+  .quick-action-ribbon,
+  .diet-grid,
+  .goal-grid,
+  .focus-grid,
+  .routine-grid,
+  .exercise-list-grid,
+  .editor-layout,
+  .recalc-grid,
+  .leaderboard-stats-grid,
+  .compare-grid,
+  .story-share-layout,
+  .story-stats-grid,
+  .social-share-grid,
+  .input-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0.8rem !important;
+  }
+
+  /* Buttons & .button-row: Stack vertically & full width */
+  .button-row {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 0.6rem !important;
+    margin-top: 1.2rem !important;
+  }
+
+  .button-row > * {
+    width: 100% !important;
+  }
+
+  .button-row div {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 0.6rem !important;
+  }
+
+  .btn {
+    width: 100% !important;
+    max-width: 100% !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 0.75rem 1rem !important;
+    font-size: 0.88rem !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+
+  .button-row .btn,
+  .button-row a.btn,
+  .button-row button.btn {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  /* Form Elements: 100% width, 16px font-size to prevent iOS zoom */
+  input,
+  select,
+  textarea,
+  .input-field {
+    width: 100% !important;
+    max-width: 100% !important;
+    font-size: 16px !important;
+    padding: 0.75rem 0.8rem !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Overriding inline fixed widths */
+  #remainingDays,
+  #roleFilterSelect {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* Step Indicator on small phones */
+  .step-indicator {
+    margin-bottom: 1.5rem !important;
+  }
+
+  .step-item {
+    padding: 0 0.2rem !important;
+    gap: 0.2rem !important;
+  }
+
+  .step-number {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 0.8rem !important;
+  }
+
+  .step-label {
+    font-size: 0.62rem !important;
+    letter-spacing: 0.02em !important;
+  }
+
+  /* Widget Details */
+  .dash-widget {
+    padding: 1.2rem 0.8rem !important;
+  }
+
+  .dash-widget-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.5rem !important;
+    margin-bottom: 0.8rem !important;
+  }
+
+  .dash-widget-title {
+    font-size: 1rem !important;
+  }
+
+  .quick-action-btn {
+    padding: 0.9rem 0.8rem !important;
+  }
+
+  .quick-action-icon {
+    font-size: 1.4rem !important;
+  }
+
+  .quick-action-label {
+    font-size: 0.85rem !important;
+  }
+
+  .quick-action-sub {
+    font-size: 0.72rem !important;
+  }
+
+  /* Exercise Cards & Controls */
+  .exercise-card {
+    padding: 1rem 0.8rem !important;
+  }
+
+  .ex-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.5rem !important;
+  }
+
+  .ex-footer {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.6rem !important;
+  }
+
+  .btn-swap-ex {
+    width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
+    padding: 0.45rem !important;
+  }
+
+  .edit-ex-card {
+    padding: 1rem 0.8rem !important;
+  }
+
+  .edit-ex-top {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.6rem !important;
+  }
+
+  .edit-ex-main {
+    width: 100% !important;
+  }
+
+  .btn-delete-ex {
+    align-self: flex-end !important;
+    margin-top: -2.2rem !important;
+  }
+
+  .edit-ex-controls {
+    grid-template-columns: 1fr !important;
+    gap: 0.6rem !important;
+    padding: 0.6rem !important;
+  }
+
+  /* AI Insight Box */
+  .ai-insight-box {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 1rem !important;
+    gap: 0.8rem !important;
+  }
+
+  .ai-icon-large {
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 1.5rem !important;
+  }
+
+  /* Story Card Preview (Instagram Card) */
+  .story-card-preview {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 460px !important;
+    padding: 1.2rem 1rem !important;
+    border-radius: 18px !important;
+  }
+
+  .story-streak-val {
+    font-size: 2.8rem !important;
+  }
+
+  /* Leaderboard Table Responsive */
+  .table-responsive {
+    margin-bottom: 1rem !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .cyber-table {
+    min-width: 520px !important;
+    font-size: 0.8rem !important;
+  }
+
+  .cyber-table th,
+  .cyber-table td {
+    padding: 0.6rem 0.6rem !important;
+  }
+
+  /* Missed Workout Items */
+  .missed-ex-item {
+    padding: 0.8rem !important;
+    gap: 0.6rem !important;
+    flex-wrap: wrap !important;
+  }
+
+  .status-pill {
+    margin-left: auto !important;
+  }
+
+  /* Modals */
+  .modal-overlay {
+    padding: 0.5rem !important;
+    align-items: flex-start !important;
+    overflow-y: auto !important;
+  }
+
+  .modal-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 1.2rem 0.8rem !important;
+    border-radius: var(--radius-md) !important;
+    margin: 1rem auto !important;
+  }
+
+  .modal-close {
+    top: 0.8rem !important;
+    right: 0.8rem !important;
+  }
+}
